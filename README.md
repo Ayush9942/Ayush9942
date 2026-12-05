@@ -14,7 +14,7 @@ I'm a self-taught developer who loves learning by building. I believe in hands-o
 **Frontend:** HTML, CSS, JavaScript  
 **Backend:** Node.js, Python (Flask/Django)  
 **Mobile:** Kotlin, Android Development  
-**Tools:** Git, GitHub, VS Code
+**Tools:** Git, GitHub, Vscodroid, Acode, termux 
 
 ## 🎨 Featured Projects
 
