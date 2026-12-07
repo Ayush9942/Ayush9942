@@ -1,74 +1,25 @@
-# Hey there! I'm Ayush 👋
+<div align="center">
 
-Welcome to my GitHub! I'm a **passionate beginner developer** on an exciting journey to master programming. Currently diving deep into **Python**, **JavaScript**, **Kotlin**, and **TypeScript**, and building cool projects along the way.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Hi, I&#x27;m Ayush9942"></picture>
 
-## 🌱 About Me
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-l-dark.svg"><img src="assets/social-l-light.svg" width="32.661%" alt=""></picture><a href="https://t.me/ayush9942"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-1-dark.svg"><img src="assets/social-1-light.svg" width="18.122%" alt="telegram"></picture></a><a href="https://discord.com/ayush_9942"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-2-dark.svg"><img src="assets/social-2-light.svg" width="16.552%" alt="discord"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-r-dark.svg"><img src="assets/social-r-light.svg" width="32.661%" alt=""></picture>
 
-I'm a self-taught developer who loves learning by building. I believe in hands-on experience and exploring different technologies to find what clicks. My goal is to grow from a beginner to a confident full-stack developer while sharing my learning journey with the community.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img src="assets/about-light.svg" width="100%" alt="About me"></picture>
 
-**Fun fact:** I started this journey with curiosity and determination, and I'm excited to see where it takes me! 🚀
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tech stack"></picture>
 
-## 💻 Tech Stack I'm Learning
+<a href="https://github.com/Ayush9942/Ayuuu-3d-chemistry-"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ayuuu-3d-chemistry-dark.svg"><img src="assets/project-ayuuu-3d-chemistry-light.svg" width="49%" alt="Ayuuu-3d-chemistry-"></picture></a>&nbsp;<a href="https://github.com/Ayush9942/ImageConv"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-imageconv-dark.svg"><img src="assets/project-imageconv-light.svg" width="49%" alt="ImageConv"></picture></a>
 
-**Languages:** Python, JavaScript, TypeScript, Kotlin  
-**Frontend:** HTML, CSS, JavaScript  
-**Backend:** Node.js, Python (Flask/Django)  
-**Mobile:** Kotlin, Android Development  
-**Tools:** Git, GitHub, Vscodroid, Acode, termux 
+<a href="https://github.com/Ayush9942/Ayush9942"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ayush9942-dark.svg"><img src="assets/project-ayush9942-light.svg" width="49%" alt="Ayush9942"></picture></a>&nbsp;<a href="https://github.com/Ayush9942/Chatsphere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-chatsphere-dark.svg"><img src="assets/project-chatsphere-light.svg" width="49%" alt="Chatsphere"></picture></a>
 
-## 🎨 Featured Projects
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="GitHub activity"></picture>
 
-Check out some of my favorite creations:
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg"><img src="assets/streak-light.svg" width="100%" alt="Streak"></picture>
 
-- **[Ayuuu Music](https://github.com/Ayush9942/ayuuu_music1.0)** - A music streaming Android app built with passion! Explore a seamless music experience with an intuitive interface. 🎵
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/wave-dark.svg"><img src="assets/wave-light.svg" width="100%" alt=""></picture>
 
-- **[Horikita Bot](https://github.com/Ayush9942/horikita-bot)** - An interactive bot project exploring automation and chatbot development. 🤖
+<a href="https://example.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-1-dark.svg"><img src="assets/button-1-light.svg" width="auto" alt="My website"></picture></a>&nbsp;&nbsp;<a href="https://github.com/Ayush9942?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-2-dark.svg"><img src="assets/button-2-light.svg" width="auto" alt="All repositories"></picture></a>
 
-- **[Ayuuu 3D Chemistry](https://github.com/Ayush9942/Ayuuu-3d-chemistry-)** - A website that brings chemistry to life with 3D visuals of compounds! Perfect for visualizing molecular structures. 🧪⚛️
+<a href="https://metawka.github.io/expressive-profile/?from=Ayush9942"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/credit-dark.svg"><img src="assets/credit-light.svg" width="auto" alt="Made with Expressive Profile"></picture></a>
 
-## 🌟 What Makes My Journey Unique
-
-- 🎓 **Learning Through Building** - I create projects to understand concepts better
-- 💡 **Experimenting** - Not afraid to try new technologies and frameworks
-- 🤝 **Open to Collaboration** - Always eager to learn from others and contribute
-- 🔄 **Continuous Improvement** - Every project teaches me something new
-
-## 📊 My GitHub Activity
-
-![Ayush's GitHub Stats](https://github-readme-stats.vercel.app/api?username=Ayush9942&show_icons=true&theme=radical)
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Ayush9942&layout=compact&theme=radical)
-
-## 🎯 Currently Exploring
-
-- 🐍 Strengthening my Python fundamentals
-- 📱 Building more Android apps with Kotlin
-- ⚡ Mastering asynchronous JavaScript
-- 🎨 Creating interactive web projects with TypeScript
-
-## 🚀 My Learning Goals
-
-- [ ] Build a full-featured web application
-- [ ] Contribute to open-source projects
-- [ ] Master one mobile framework completely
-- [ ] Create a project that helps people solve real problems
-- [ ] Become proficient in backend development
-
-## 💬 Let's Connect!
-
-I'd love to connect with fellow developers, discuss ideas, or collaborate on projects!
-
-- **GitHub:** [@Ayush9942](https://github.com/Ayush9942)
-- **Telegram:** [@Ayush9942](https://t.me/Ayush9942)
-- **Open to:** Collaborations, feedback, and learning opportunities
-
-## 🙌 A Message
-
-> *Every expert was once a beginner. I'm on my way! If you're starting your coding journey too, feel free to reach out. We can learn together!* 🌟
-
----
-
-⭐ If you like any of my projects, consider giving them a star! It means a lot to me.  
-Feel free to fork, contribute, or suggest improvements!
-
-*Constantly learning, constantly growing. Let's build something amazing together!*
+</div>
