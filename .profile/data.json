@@ -1,0 +1,322 @@
+{
+ "key": "b68eacb3",
+ "stars": 15,
+ "contributions": 168,
+ "repos": 21,
+ "followers": 2,
+ "languages": [
+  [
+   "Kotlin",
+   996253
+  ],
+  [
+   "TypeScript",
+   129618
+  ],
+  [
+   "HTML",
+   79890
+  ],
+  [
+   "Python",
+   33377
+  ],
+  [
+   "JavaScript",
+   31552
+  ],
+  [
+   "CSS",
+   25093
+  ]
+ ],
+ "days": [
+  [
+   {
+    "c": 0,
+    "day": 22,
+    "today": false
+   },
+   {
+    "c": 3,
+    "day": 23,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 24,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 25,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 26,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 27,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 28,
+    "today": false
+   }
+  ],
+  [
+   {
+    "c": 0,
+    "day": 29,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 30,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 1,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 2,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 3,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 4,
+    "today": false
+   },
+   {
+    "c": 10,
+    "day": 5,
+    "today": false
+   }
+  ],
+  [
+   {
+    "c": 3,
+    "day": 6,
+    "today": false
+   },
+   {
+    "c": 7,
+    "day": 7,
+    "today": true
+   },
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ ],
+ "streak": {
+  "current": 3,
+  "longest": 3
+ },
+ "pins": [],
+ "all": [
+  {
+   "name": "Ayuuu-3d-chemistry-",
+   "url": "https://github.com/Ayush9942/Ayuuu-3d-chemistry-",
+   "text": "A website can be used to see 3d visuals of a compound with a lot of  features",
+   "fork": false,
+   "stars": 3,
+   "language": "TypeScript",
+   "topics": []
+  },
+  {
+   "name": "ImageConv",
+   "url": "https://github.com/Ayush9942/ImageConv",
+   "text": "A lightweight Android app to convert images between JPG, PNG, WEBP, and other popular formats. Fast, simple, and completely offline.",
+   "fork": false,
+   "stars": 2,
+   "language": "Kotlin",
+   "topics": []
+  },
+  {
+   "name": "Ayush9942",
+   "url": "https://github.com/Ayush9942/Ayush9942",
+   "text": "",
+   "fork": false,
+   "stars": 2,
+   "language": null,
+   "topics": []
+  },
+  {
+   "name": "Lastwave-room-backend",
+   "url": "https://github.com/Ayush9942/Lastwave-room-backend",
+   "text": "Created via Acode",
+   "fork": false,
+   "stars": 1,
+   "language": "JavaScript",
+   "topics": []
+  },
+  {
+   "name": "Chatsphere-server",
+   "url": "https://github.com/Ayush9942/Chatsphere-server",
+   "text": "Backend server for chatsphere app",
+   "fork": false,
+   "stars": 1,
+   "language": "JavaScript",
+   "topics": []
+  },
+  {
+   "name": "Chatsphere",
+   "url": "https://github.com/Ayush9942/Chatsphere",
+   "text": "A web app for chatting",
+   "fork": false,
+   "stars": 1,
+   "language": "JavaScript",
+   "topics": []
+  },
+  {
+   "name": "LastWave-Native",
+   "url": "https://github.com/Ayush9942/LastWave-Native",
+   "text": "A High-Resolution Lossless Music Streaming & Player with Real-Time Synced Lyrics & Smart Discovery for Android, built with Material 3 Expressive design.",
+   "fork": true,
+   "stars": 1,
+   "language": "Kotlin",
+   "topics": []
+  },
+  {
+   "name": "qr-code-generator-",
+   "url": "https://github.com/Ayush9942/qr-code-generator-",
+   "text": "Created via Acode",
+   "fork": false,
+   "stars": 1,
+   "language": "CSS",
+   "topics": []
+  },
+  {
+   "name": "Character-analysis-",
+   "url": "https://github.com/Ayush9942/Character-analysis-",
+   "text": "Created via Acode",
+   "fork": false,
+   "stars": 1,
+   "language": "CSS",
+   "topics": []
+  },
+  {
+   "name": "ClashFLAC",
+   "url": "https://github.com/Ayush9942/ClashFLAC",
+   "text": "ClashFLAC is a full-stack music platform designed for discovering, streaming, and downloading bit-perfect lossless FLAC audio. It combines a high-performance REST API backend with a responsive retro-themed web application.",
+   "fork": true,
+   "stars": 1,
+   "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "ammy-chat-bot",
+   "url": "https://github.com/Ayush9942/ammy-chat-bot",
+   "text": "Created via Acode",
+   "fork": false,
+   "stars": 1,
+   "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "Forcestojoin",
+   "url": "https://github.com/Ayush9942/Forcestojoin",
+   "text": "Bot",
+   "fork": false,
+   "stars": 1,
+   "language": null,
+   "topics": []
+  },
+  {
+   "name": "Chatting_telegram_bot",
+   "url": "https://github.com/Ayush9942/Chatting_telegram_bot",
+   "text": "Chatting bot in telegram",
+   "fork": false,
+   "stars": 1,
+   "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "Counter",
+   "url": "https://github.com/Ayush9942/Counter",
+   "text": "A counter",
+   "fork": false,
+   "stars": 0,
+   "language": "JavaScript",
+   "topics": []
+  },
+  {
+   "name": "register",
+   "url": "https://github.com/Ayush9942/register",
+   "text": "Grab your own sweet-looking '.is-a.dev' subdomain.",
+   "fork": true,
+   "stars": 0,
+   "language": "JavaScript",
+   "topics": []
+  },
+  {
+   "name": "Portfolio-website-",
+   "url": "https://github.com/Ayush9942/Portfolio-website-",
+   "text": "Its a website about me",
+   "fork": false,
+   "stars": 0,
+   "language": "HTML",
+   "topics": []
+  },
+  {
+   "name": "horikita-bot",
+   "url": "https://github.com/Ayush9942/horikita-bot",
+   "text": "Created via Acode",
+   "fork": false,
+   "stars": 0,
+   "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "Weather-app",
+   "url": "https://github.com/Ayush9942/Weather-app",
+   "text": "A website for weather",
+   "fork": false,
+   "stars": 0,
+   "language": "JavaScript",
+   "topics": []
+  },
+  {
+   "name": "render-testing",
+   "url": "https://github.com/Ayush9942/render-testing",
+   "text": "Created via Acode",
+   "fork": false,
+   "stars": 0,
+   "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "telegram-joining-bot",
+   "url": "https://github.com/Ayush9942/telegram-joining-bot",
+   "text": "telegram bot",
+   "fork": false,
+   "stars": 0,
+   "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "telegram-player",
+   "url": "https://github.com/Ayush9942/telegram-player",
+   "text": "a website which plays content from telegram public channel links",
+   "fork": false,
+   "stars": 0,
+   "language": "HTML",
+   "topics": []
+  }
+ ]
+}

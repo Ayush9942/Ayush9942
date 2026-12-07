@@ -8,10 +8,6 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tech stack"></picture>
 
-<a href="https://github.com/Ayush9942/Ayuuu-3d-chemistry-"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ayuuu-3d-chemistry-dark.svg"><img src="assets/project-ayuuu-3d-chemistry-light.svg" width="49%" alt="Ayuuu-3d-chemistry-"></picture></a>&nbsp;<a href="https://github.com/Ayush9942/ImageConv"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-imageconv-dark.svg"><img src="assets/project-imageconv-light.svg" width="49%" alt="ImageConv"></picture></a>
-
-<a href="https://github.com/Ayush9942/Ayush9942"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ayush9942-dark.svg"><img src="assets/project-ayush9942-light.svg" width="49%" alt="Ayush9942"></picture></a>&nbsp;<a href="https://github.com/Ayush9942/Chatsphere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-chatsphere-dark.svg"><img src="assets/project-chatsphere-light.svg" width="49%" alt="Chatsphere"></picture></a>
-
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="GitHub activity"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg"><img src="assets/streak-light.svg" width="100%" alt="Streak"></picture>
