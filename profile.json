@@ -1,8 +1,8 @@
 {
   "version": 1,
   "login": "Ayush9942",
-  "seed": "#9FBDD4",
-  "seedFromAvatar": true,
+  "seed": "#513E37",
+  "seedFromAvatar": false,
   "scheme": "tonalSpot",
   "motion": true,
   "iconFill": true,
@@ -10,8 +10,8 @@
     "hero",
     "socials",
     "about",
-    "stack",
     "projects",
+    "stack",
     "stats",
     "streak",
     "wave",
@@ -88,8 +88,13 @@
     ]
   },
   "projects": {
-    "source": "pinned",
-    "repos": [],
+    "source": "manual",
+    "repos": [
+      "ImageConv",
+      "Ayuuu-3d-chemistry-",
+      "Chatsphere",
+      "ammy-chat-bot"
+    ],
     "overrides": {},
     "empty": "No description yet.",
     "fork": "Fork"
@@ -116,10 +121,6 @@
       {
         "icon": "brand:telegram",
         "url": "https://t.me/ayush9942"
-      },
-      {
-        "icon": "brand:discord",
-        "url": "https://discord.com/ayush_9942"
       }
     ],
     "variant": "chip",
@@ -131,7 +132,7 @@
       {
         "icon": "language",
         "label": "My website",
-        "url": "https://example.com",
+        "url": "https://ayushranjan.is-a.dev",
         "style": "filled"
       },
       {
