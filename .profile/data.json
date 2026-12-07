@@ -1,7 +1,7 @@
 {
- "key": "b68eacb3",
+ "key": "ae47b05c",
  "stars": 15,
- "contributions": 168,
+ "contributions": 170,
  "repos": 21,
  "followers": 2,
  "languages": [
@@ -112,7 +112,7 @@
     "today": false
    },
    {
-    "c": 7,
+    "c": 9,
     "day": 7,
     "today": true
    },
@@ -127,7 +127,44 @@
   "current": 3,
   "longest": 3
  },
- "pins": [],
+ "pins": [
+  {
+   "name": "Ayuuu-3d-chemistry-",
+   "url": "https://github.com/Ayush9942/Ayuuu-3d-chemistry-",
+   "text": "A website can be used to see 3d visuals of a compound with a lot of  features",
+   "fork": false,
+   "stars": 3,
+   "language": "TypeScript",
+   "topics": []
+  },
+  {
+   "name": "ImageConv",
+   "url": "https://github.com/Ayush9942/ImageConv",
+   "text": "A lightweight Android app to convert images between JPG, PNG, WEBP, and other popular formats. Fast, simple, and completely offline.",
+   "fork": false,
+   "stars": 2,
+   "language": "Kotlin",
+   "topics": []
+  },
+  {
+   "name": "Chatsphere",
+   "url": "https://github.com/Ayush9942/Chatsphere",
+   "text": "A web app for chatting",
+   "fork": false,
+   "stars": 1,
+   "language": "JavaScript",
+   "topics": []
+  },
+  {
+   "name": "ammy-chat-bot",
+   "url": "https://github.com/Ayush9942/ammy-chat-bot",
+   "text": "Created via Acode",
+   "fork": false,
+   "stars": 1,
+   "language": "Python",
+   "topics": []
+  }
+ ],
  "all": [
   {
    "name": "Ayuuu-3d-chemistry-",
