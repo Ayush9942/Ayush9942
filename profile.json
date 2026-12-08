@@ -21,7 +21,7 @@
   "hero": {
     "greeting": "Hi, I'm",
     "name": "",
-    "subtitle": "I build interfaces and small useful tools.",
+    "subtitle": "I vibecode (mostly) interfaces and small useful tools.",
     "typing": true,
     "avatarShape": "cookie12",
     "chips": [
