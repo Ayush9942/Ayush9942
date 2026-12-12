@@ -1,8 +1,8 @@
 {
- "key": "a6d0e28c",
- "stars": 16,
- "contributions": 181,
- "repos": 23,
+ "key": "86f98ef",
+ "stars": 15,
+ "contributions": 175,
+ "repos": 19,
  "followers": 2,
  "languages": [
   [
@@ -11,11 +11,11 @@
   ],
   [
    "TypeScript",
-   129618
+   278124
   ],
   [
    "HTML",
-   79890
+   79906
   ],
   [
    "Python",
@@ -23,11 +23,11 @@
   ],
   [
    "JavaScript",
-   31552
+   26561
   ],
   [
    "CSS",
-   25093
+   26330
   ]
  ],
  "days": [
@@ -38,7 +38,7 @@
     "today": false
    },
    {
-    "c": 3,
+    "c": 0,
     "day": 23,
     "today": false
    },
@@ -127,20 +127,24 @@
     "today": false
    },
    {
-    "c": 3,
+    "c": 2,
     "day": 10,
     "today": false
    },
    {
-    "c": 0,
+    "c": 1,
     "day": 11,
-    "today": true
+    "today": false
    },
-   null
+   {
+    "c": 6,
+    "day": 12,
+    "today": true
+   }
   ]
  ],
  "streak": {
-  "current": 1,
+  "current": 3,
   "longest": 4
  },
  "pins": [
@@ -210,21 +214,21 @@
    "topics": []
   },
   {
+   "name": "weather-app",
+   "url": "https://github.com/Ayush9942/weather-app",
+   "text": "A website showing weather data",
+   "fork": false,
+   "stars": 1,
+   "language": "TypeScript",
+   "topics": []
+  },
+  {
    "name": "GlassVault",
    "url": "https://github.com/Ayush9942/GlassVault",
    "text": "A simple password storing app for android with material 3 glass ui",
    "fork": false,
    "stars": 1,
    "language": "Kotlin",
-   "topics": []
-  },
-  {
-   "name": "Lastwave-room-backend",
-   "url": "https://github.com/Ayush9942/Lastwave-room-backend",
-   "text": "Created via Acode",
-   "fork": false,
-   "stars": 1,
-   "language": "JavaScript",
    "topics": []
   },
   {
@@ -291,39 +295,12 @@
    "topics": []
   },
   {
-   "name": "Forcestojoin",
-   "url": "https://github.com/Ayush9942/Forcestojoin",
-   "text": "Bot",
-   "fork": false,
-   "stars": 1,
-   "language": null,
-   "topics": []
-  },
-  {
    "name": "Chatting_telegram_bot",
    "url": "https://github.com/Ayush9942/Chatting_telegram_bot",
    "text": "Chatting bot in telegram",
    "fork": false,
    "stars": 1,
    "language": "Python",
-   "topics": []
-  },
-  {
-   "name": "Weather-app1",
-   "url": "https://github.com/Ayush9942/Weather-app1",
-   "text": "A normal weather app",
-   "fork": true,
-   "stars": 0,
-   "language": "TypeScript",
-   "topics": []
-  },
-  {
-   "name": "Counter",
-   "url": "https://github.com/Ayush9942/Counter",
-   "text": "A counter",
-   "fork": false,
-   "stars": 0,
-   "language": "JavaScript",
    "topics": []
   },
   {
@@ -351,15 +328,6 @@
    "fork": false,
    "stars": 0,
    "language": "Python",
-   "topics": []
-  },
-  {
-   "name": "Weather-app",
-   "url": "https://github.com/Ayush9942/Weather-app",
-   "text": "A website for weather",
-   "fork": false,
-   "stars": 0,
-   "language": "JavaScript",
    "topics": []
   },
   {
