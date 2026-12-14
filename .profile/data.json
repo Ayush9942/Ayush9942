@@ -1,7 +1,7 @@
 {
- "key": "ce06136e",
+ "key": "8488e7f2",
  "stars": 15,
- "contributions": 271,
+ "contributions": 272,
  "repos": 19,
  "followers": 2,
  "languages": [
@@ -10,20 +10,20 @@
    1203867
   ],
   [
+   "JavaScript",
+   298936
+  ],
+  [
    "TypeScript",
    282194
   ],
   [
-   "JavaScript",
-   190138
-  ],
-  [
    "HTML",
-   153038
+   180188
   ],
   [
    "CSS",
-   87808
+   98380
   ],
   [
    "Python",
@@ -109,9 +109,13 @@
    {
     "c": 6,
     "day": 13,
+    "today": false
+   },
+   {
+    "c": 1,
+    "day": 14,
     "today": true
    },
-   null,
    null,
    null,
    null,
@@ -120,8 +124,8 @@
   ]
  ],
  "streak": {
-  "current": 9,
-  "longest": 9
+  "current": 10,
+  "longest": 10
  },
  "pins": [
   {
