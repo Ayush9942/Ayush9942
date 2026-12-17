@@ -1,13 +1,13 @@
 {
- "key": "ec65eb45",
- "stars": 21,
- "contributions": 292,
- "repos": 20,
+ "key": "7e7ab5fd",
+ "stars": 22,
+ "contributions": 297,
+ "repos": 21,
  "followers": 2,
  "languages": [
   [
    "Kotlin",
-   1719692
+   2166299
   ],
   [
    "JavaScript",
@@ -27,7 +27,7 @@
   ],
   [
    "Python",
-   33377
+   57236
   ]
  ],
  "days": [
@@ -127,7 +127,7 @@
     "today": false
    },
    {
-    "c": 5,
+    "c": 10,
     "day": 17,
     "today": true
    },
@@ -206,12 +206,21 @@
    "topics": []
   },
   {
+   "name": "movie-box-Aperture",
+   "url": "https://github.com/Ayush9942/movie-box-Aperture",
+   "text": "",
+   "fork": false,
+   "stars": 1,
+   "language": "Python",
+   "topics": []
+  },
+  {
    "name": "Aperture",
    "url": "https://github.com/Ayush9942/Aperture",
    "text": "Aperture is an all-in-one entertainment platform to discover and watch movies, TV shows, and anime. Explore rich metadata, stream directly within the app, manage your personal library, and keep track of your watch progress — all in one place.",
    "fork": false,
    "stars": 1,
-   "language": null,
+   "language": "Kotlin",
    "topics": []
   },
   {
