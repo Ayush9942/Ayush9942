@@ -1,21 +1,21 @@
 {
- "key": "cd9fd212",
- "stars": 23,
- "contributions": 312,
+ "key": "5bd67992",
+ "stars": 24,
+ "contributions": 323,
  "repos": 21,
  "followers": 2,
  "languages": [
   [
    "Kotlin",
-   2176477
+   2228450
+  ],
+  [
+   "TypeScript",
+   326742
   ],
   [
    "JavaScript",
    312916
-  ],
-  [
-   "TypeScript",
-   282194
   ],
   [
    "HTML",
@@ -27,7 +27,7 @@
   ],
   [
    "Python",
-   71687
+   33377
   ]
  ],
  "days": [
@@ -132,7 +132,7 @@
     "today": false
    },
    {
-    "c": 15,
+    "c": 26,
     "day": 18,
     "today": true
    },
@@ -158,7 +158,7 @@
    "url": "https://github.com/Ayush9942/ImageConv",
    "text": "A lightweight Android app to convert images between JPG, PNG, WEBP, and other popular formats. Fast, simple, and completely offline.",
    "fork": false,
-   "stars": 8,
+   "stars": 9,
    "language": "Kotlin",
    "topics": []
   },
@@ -187,7 +187,7 @@
    "url": "https://github.com/Ayush9942/ImageConv",
    "text": "A lightweight Android app to convert images between JPG, PNG, WEBP, and other popular formats. Fast, simple, and completely offline.",
    "fork": false,
-   "stars": 8,
+   "stars": 9,
    "language": "Kotlin",
    "topics": []
   },
@@ -212,10 +212,10 @@
   {
    "name": "movie-box-Aperture",
    "url": "https://github.com/Ayush9942/movie-box-Aperture",
-   "text": "All-in-one FastAPI entertainment API for movies, TV shows, dramas, anime series, live sports, music, and streaming with user-controlled NSFW filtering.",
+   "text": "High-speed TypeScript & Hono entertainment API for movies, TV shows, dramas, anime series, live sports, music, and streaming (Node, Bun, Cloudflare Workers) with user-controlled NSFW filtering.",
    "fork": false,
    "stars": 1,
-   "language": "Python",
+   "language": "TypeScript",
    "topics": []
   },
   {
