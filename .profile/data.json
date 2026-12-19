@@ -1,13 +1,13 @@
 {
- "key": "6860d00f",
+ "key": "4831478a",
  "stars": 24,
- "contributions": 339,
+ "contributions": 340,
  "repos": 21,
- "followers": 2,
+ "followers": 3,
  "languages": [
   [
    "Kotlin",
-   2523775
+   2542617
   ],
   [
    "TypeScript",
@@ -137,7 +137,7 @@
     "today": false
    },
    {
-    "c": 11,
+    "c": 12,
     "day": 19,
     "today": true
    }
@@ -160,7 +160,7 @@
   {
    "name": "ImageConv",
    "url": "https://github.com/Ayush9942/ImageConv",
-   "text": "A lightweight Android app to convert images between JPG, PNG, WEBP, and other popular formats. Fast, simple, and completely offline.",
+   "text": "A lightweight Android apk having 25-tool suite spanning Image Tools, full PDF editing and organization, a multi-page Document Scanner, on-device OCR, and everyday developer/media utilities—all running locally on your device with zero cloud uploads or forced app storage folders.",
    "fork": false,
    "stars": 9,
    "language": "Kotlin",
@@ -189,7 +189,7 @@
   {
    "name": "ImageConv",
    "url": "https://github.com/Ayush9942/ImageConv",
-   "text": "A lightweight Android app to convert images between JPG, PNG, WEBP, and other popular formats. Fast, simple, and completely offline.",
+   "text": "A lightweight Android apk having 25-tool suite spanning Image Tools, full PDF editing and organization, a multi-page Document Scanner, on-device OCR, and everyday developer/media utilities—all running locally on your device with zero cloud uploads or forced app storage folders.",
    "fork": false,
    "stars": 9,
    "language": "Kotlin",
