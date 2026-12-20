@@ -1,13 +1,13 @@
 {
- "key": "4831478a",
+ "key": "48784bfe",
  "stars": 24,
- "contributions": 340,
+ "contributions": 341,
  "repos": 21,
  "followers": 3,
  "languages": [
   [
    "Kotlin",
-   2542617
+   2577113
   ],
   [
    "TypeScript",
@@ -31,43 +31,6 @@
   ]
  ],
  "days": [
-  [
-   {
-    "c": 0,
-    "day": 29,
-    "today": false
-   },
-   {
-    "c": 0,
-    "day": 30,
-    "today": false
-   },
-   {
-    "c": 0,
-    "day": 1,
-    "today": false
-   },
-   {
-    "c": 0,
-    "day": 2,
-    "today": false
-   },
-   {
-    "c": 0,
-    "day": 3,
-    "today": false
-   },
-   {
-    "c": 0,
-    "day": 4,
-    "today": false
-   },
-   {
-    "c": 10,
-    "day": 5,
-    "today": false
-   }
-  ],
   [
    {
     "c": 3,
@@ -139,13 +102,26 @@
    {
     "c": 12,
     "day": 19,
-    "today": true
+    "today": false
    }
+  ],
+  [
+   {
+    "c": 1,
+    "day": 20,
+    "today": true
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
   ]
  ],
  "streak": {
-  "current": 15,
-  "longest": 15
+  "current": 16,
+  "longest": 16
  },
  "pins": [
   {
