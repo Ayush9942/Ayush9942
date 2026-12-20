@@ -1,9 +1,9 @@
 {
- "key": "74f87e7d",
- "stars": 24,
- "contributions": 343,
+ "key": "a830628b",
+ "stars": 26,
+ "contributions": 351,
  "repos": 20,
- "followers": 4,
+ "followers": 5,
  "languages": [
   [
    "Kotlin",
@@ -107,7 +107,7 @@
   ],
   [
    {
-    "c": 3,
+    "c": 11,
     "day": 20,
     "today": true
    },
@@ -172,6 +172,15 @@
    "topics": []
   },
   {
+   "name": "movie-box-Aperture",
+   "url": "https://github.com/Ayush9942/movie-box-Aperture",
+   "text": "High-speed TypeScript & Hono entertainment API for movies, TV shows, dramas, anime series, live sports, music, and streaming (Node, Bun, Cloudflare Workers) with user-controlled NSFW filtering.",
+   "fork": false,
+   "stars": 3,
+   "language": "TypeScript",
+   "topics": []
+  },
+  {
    "name": "Ayuuu-3d-chemistry-",
    "url": "https://github.com/Ayush9942/Ayuuu-3d-chemistry-",
    "text": "A website can be used to see 3d visuals of a compound with a lot of  features",
@@ -181,9 +190,9 @@
    "topics": []
   },
   {
-   "name": "movie-box-Aperture",
-   "url": "https://github.com/Ayush9942/movie-box-Aperture",
-   "text": "High-speed TypeScript & Hono entertainment API for movies, TV shows, dramas, anime series, live sports, music, and streaming (Node, Bun, Cloudflare Workers) with user-controlled NSFW filtering.",
+   "name": "weather-app",
+   "url": "https://github.com/Ayush9942/weather-app",
+   "text": "A website showing weather data",
    "fork": false,
    "stars": 2,
    "language": "TypeScript",
@@ -196,15 +205,6 @@
    "fork": false,
    "stars": 2,
    "language": null,
-   "topics": []
-  },
-  {
-   "name": "weather-app",
-   "url": "https://github.com/Ayush9942/weather-app",
-   "text": "A website showing weather data",
-   "fork": false,
-   "stars": 1,
-   "language": "TypeScript",
    "topics": []
   },
   {
