@@ -1,13 +1,13 @@
 {
- "key": "48784bfe",
+ "key": "74f87e7d",
  "stars": 24,
- "contributions": 341,
- "repos": 21,
- "followers": 3,
+ "contributions": 343,
+ "repos": 20,
+ "followers": 4,
  "languages": [
   [
    "Kotlin",
-   2577113
+   1719692
   ],
   [
    "TypeScript",
@@ -15,7 +15,7 @@
   ],
   [
    "JavaScript",
-   320000
+   312916
   ],
   [
    "HTML",
@@ -107,7 +107,7 @@
   ],
   [
    {
-    "c": 1,
+    "c": 3,
     "day": 20,
     "today": true
    },
@@ -181,30 +181,21 @@
    "topics": []
   },
   {
+   "name": "movie-box-Aperture",
+   "url": "https://github.com/Ayush9942/movie-box-Aperture",
+   "text": "High-speed TypeScript & Hono entertainment API for movies, TV shows, dramas, anime series, live sports, music, and streaming (Node, Bun, Cloudflare Workers) with user-controlled NSFW filtering.",
+   "fork": false,
+   "stars": 2,
+   "language": "TypeScript",
+   "topics": []
+  },
+  {
    "name": "Ayush9942",
    "url": "https://github.com/Ayush9942/Ayush9942",
    "text": "",
    "fork": false,
    "stars": 2,
    "language": null,
-   "topics": []
-  },
-  {
-   "name": "movie-box-Aperture",
-   "url": "https://github.com/Ayush9942/movie-box-Aperture",
-   "text": "High-speed TypeScript & Hono entertainment API for movies, TV shows, dramas, anime series, live sports, music, and streaming (Node, Bun, Cloudflare Workers) with user-controlled NSFW filtering.",
-   "fork": false,
-   "stars": 1,
-   "language": "TypeScript",
-   "topics": []
-  },
-  {
-   "name": "Aperture",
-   "url": "https://github.com/Ayush9942/Aperture",
-   "text": "Aperture is an all-in-one entertainment platform to discover and watch movies, TV shows, and anime. Explore rich metadata, stream directly within the app, manage your personal library, and keep track of your watch progress — all in one place.",
-   "fork": false,
-   "stars": 1,
-   "language": "Kotlin",
    "topics": []
   },
   {
