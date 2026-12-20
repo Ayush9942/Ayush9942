@@ -1,9 +1,9 @@
 {
- "key": "a830628b",
- "stars": 26,
+ "key": "92ab55ec",
+ "stars": 27,
  "contributions": 351,
  "repos": 20,
- "followers": 5,
+ "followers": 6,
  "languages": [
   [
    "Kotlin",
@@ -176,7 +176,7 @@
    "url": "https://github.com/Ayush9942/movie-box-Aperture",
    "text": "High-speed TypeScript & Hono entertainment API for movies, TV shows, dramas, anime series, live sports, music, and streaming (Node, Bun, Cloudflare Workers) with user-controlled NSFW filtering.",
    "fork": false,
-   "stars": 3,
+   "stars": 4,
    "language": "TypeScript",
    "topics": []
   },
