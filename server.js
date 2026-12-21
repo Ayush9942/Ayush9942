@@ -270,8 +270,8 @@ app.post('/api/github/sync', async (req, res) => {
       }
     }
 
-    // Compute stars across user's own repositories
-    const totalStars = normalizedUserRepos.reduce((sum, r) => sum + Number(r.stars || 0), 0);
+    // Compute stars across user's repositories plus featured external repos (deduplicated in allList)
+    const totalStars = allList.reduce((sum, r) => sum + Number(r.stars || 0), 0);
 
     // Try refreshing top language breakdown from non-fork repos (best effort)
     let nextLanguages = data.languages;
