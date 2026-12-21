@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayush9942 — Expressive GitHub Profile</title>
+  <meta name="description" content="Interactive Expressive GitHub Profile README — fetch, edit, reorder, and regenerate all profile data, repositories, and SVG cards." />
+  <meta property="og:title" content="Ayush9942 — Expressive GitHub Profile" />
+  <meta property="og:description" content="Interactive Expressive GitHub Profile README — fetch, edit, reorder, and regenerate all profile data, repositories, and SVG cards." />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d0d7de;
+      --surface: #ffffff;
+      --surface-alt: #f6f8fa;
+      --btn-bg: #f6f8fa;
+      --btn-hover: #eaeef2;
+      --accent: #8e4d32;
+      --accent-fg: #ffffff;
+      --tonal: #ffdbce;
+      --tonal-fg: #5d4035;
+      --danger: #cf222e;
+      --success: #1a7f37;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --fg: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --surface: #161b22;
+      --surface-alt: #1f242c;
+      --btn-bg: #161b22;
+      --btn-hover: #21262d;
+      --accent: #ffb599;
+      --accent-fg: #552009;
+      --tonal: #5d4035;
+      --tonal-fg: #ffdbce;
+      --danger: #f85149;
+      --success: #3fb950;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --bg: #0d1117;
+        --fg: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --surface: #161b22;
+        --surface-alt: #1f242c;
+        --btn-bg: #161b22;
+        --btn-hover: #21262d;
+        --accent: #ffb599;
+        --accent-fg: #552009;
+        --tonal: #5d4035;
+        --tonal-fg: #ffdbce;
+        --danger: #f85149;
+        --success: #3fb950;
+        --shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 56px;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .toolbar {
+      max-width: 840px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--btn-bg);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--btn-hover); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; background: var(--accent); }
+
+    .btn-tonal {
+      background: var(--tonal);
+      color: var(--tonal-fg);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .btn-tonal:hover:not(:disabled) { opacity: 0.9; background: var(--tonal); }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+    }
+
+    .status-bar {
+      max-width: 840px;
+      margin: 0 auto 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .status-bar.visible { display: flex; }
+    .status-bar.error { border-color: var(--danger); color: var(--danger); }
+    .status-bar.success { border-color: var(--success); color: var(--success); }
+
+    .readme-container {
+      max-width: 840px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .block { margin-bottom: 16px; }
+    .block:last-child { margin-bottom: 0; }
+
+    .full-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .socials-row {
+      display: flex;
+      width: 100%;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .socials-row .social-side,
+    .socials-row .social-item {
+      display: block;
+      line-height: 0;
+      flex: 0 0 auto;
+    }
+
+    .socials-row img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .projects-grid a {
+      display: block;
+      line-height: 0;
+      border-radius: 28px;
+      transition: transform 0.16s ease;
+    }
+
+    .projects-grid a:hover {
+      transform: translateY(-2px);
+    }
+
+    .projects-grid img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .buttons-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .buttons-row a,
+    .buttons-row button.svg-btn,
+    .credit-row a {
+      display: inline-block;
+      line-height: 0;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .buttons-row img,
+    .credit-row img {
+      display: block;
+      height: auto;
+      max-width: 100%;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      background: var(--surface);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 8px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--tonal);
+      color: var(--tonal-fg);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-card {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-card h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    textarea.code-area {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      min-height: 220px;
+    }
+
+    .row-flex {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .row-flex > input,
+    .row-flex > select {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .repo-item-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .repo-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--tonal);
+      color: var(--tonal-fg);
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .day-cell {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .day-cell.empty {
+      opacity: 0.55;
+      border-style: dashed;
+    }
+
+    .order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .muted-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 4px 0 8px;
+    }
+
+    @media (max-width: 640px) {
+      .projects-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .days-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <datalist id="icon-options"></datalist>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <button type="button" id="open-editor-btn" class="btn btn-primary">Edit Profile &amp; Data</button>
+      <button type="button" id="open-all-repos-btn" class="btn">All Repositories</button>
+      <button type="button" id="sync-github-btn" class="btn btn-tonal">Sync from GitHub</button>
+    </div>
+    <div class="toolbar-group">
+      <button type="button" id="theme-toggle" class="btn" aria-label="Toggle color theme">
+        <span id="theme-label">Theme: System</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="status-bar" class="status-bar" role="status" aria-live="polite">
+    <span id="status-text"></span>
+    <button type="button" id="status-close" class="btn btn-sm">Dismiss</button>
+  </div>
+
+  <main id="readme-root" class="readme-container" align="center"></main>
+
+  <!-- All Repositories Modal -->
+  <div id="all-repos-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="all-repos-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="all-repos-title">All Repositories</h2>
+        <button type="button" id="close-all-repos-btn" class="btn btn-sm">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="section-card">
+          <h3>Fetch &amp; Add Repository from GitHub</h3>
+          <div class="row-flex">
+            <input type="text" id="quick-fetch-input" placeholder="https://github.com/owner/repo or owner/repo" />
+            <button type="button" id="quick-fetch-first-btn" class="btn btn-primary btn-sm">Fetch &amp; Feature First</button>
+            <button type="button" id="quick-fetch-add-btn" class="btn btn-tonal btn-sm">Fetch &amp; Add</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <input type="text" id="all-repos-search" placeholder="Filter repositories by name, language, or description..." />
+        </div>
+
+        <div id="all-repos-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Profile & Data Editor Modal -->
+  <div id="editor-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="editor-title">Edit All Profile &amp; Repository Data</h2>
+        <button type="button" id="close-editor-btn" class="btn btn-sm">Close</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="repos">Repositories</button>
+        <button type="button" class="tab-btn" data-tab="hero">Hero &amp; Links</button>
+        <button type="button" class="tab-btn" data-tab="about">About &amp; Stack</button>
+        <button type="button" class="tab-btn" data-tab="stats">Stats, Streak &amp; Layout</button>
+        <button type="button" class="tab-btn" data-tab="raw">JSON &amp; README</button>
+      </div>
+
+      <div id="editor-body" class="modal-body"></div>
+
+      <div class="modal-footer">
+        <span id="editor-dirty-note" class="muted-note" style="margin:0;">Changes update profile.json, .profile/data.json, SVGs, and README.md</span>
+        <div class="toolbar-group">
+          <button type="button" id="discard-editor-btn" class="btn">Discard</button>
+          <button type="button" id="save-editor-btn" class="btn btn-primary">Save &amp; Regenerate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      const rootEl = document.getElementById('readme-root');
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const statusBar = document.getElementById('status-bar');
+      const statusText = document.getElementById('status-text');
+      const statusClose = document.getElementById('status-close');
+      const iconDatalist = document.getElementById('icon-options');
+
+      const allReposModal = document.getElementById('all-repos-modal');
+      const allReposList = document.getElementById('all-repos-list');
+      const allReposSearch = document.getElementById('all-repos-search');
+      const quickFetchInput = document.getElementById('quick-fetch-input');
+
+      const editorModal = document.getElementById('editor-modal');
+      const editorBody = document.getElementById('editor-body');
+
+      let themeMode = localStorage.getItem('profile-theme') || 'system';
+      let state = {
+        profile: null,
+        data: null,
+        readme: '',
+        socialLayout: { sidePct: 40, items: [] },
+        iconOptions: { symbol: [], brand: [] },
+        version: Date.now(),
+      };
+      let draftProfile = null;
+      let draftData = null;
+      let activeTab = 'repos';
+
+      function getEffectiveTheme() {
+        if (themeMode === 'light' || themeMode === 'dark') return themeMode;
+        return media.matches ? 'dark' : 'light';
+      }
+
+      function applyThemeChrome() {
+        const effective = getEffectiveTheme();
+        if (themeMode === 'system') {
+          document.documentElement.removeAttribute('data-theme');
+          themeLabel.textContent = 'Theme: System (' + effective + ')';
+        } else {
+          document.documentElement.setAttribute('data-theme', themeMode);
+          themeLabel.textContent = 'Theme: ' + (themeMode === 'dark' ? 'Dark' : 'Light');
+        }
+      }
+
+      function showStatus(msg, kind = 'info') {
+        statusText.textContent = msg;
+        statusBar.className = 'status-bar visible' + (kind === 'error' ? ' error' : kind === 'success' ? ' success' : '');
+      }
+
+      function clearStatus() {
+        statusBar.className = 'status-bar';
+      }
+
+      statusClose.addEventListener('click', clearStatus);
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function slugifyRepo(name) {
+        return String(name || 'repo')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'repo';
+      }
+
+      function svgUrl(name) {
+        return 'assets/' + name + '-' + getEffectiveTheme() + '.svg?v=' + state.version;
+      }
+
+      function repoKey(repo) {
+        return String(repo?.url || repo?.fullName || repo?.name || '').toLowerCase();
+      }
+
+      function populateIconDatalist() {
+        const all = [
+          ...(state.iconOptions?.brand || []),
+          ...(state.iconOptions?.symbol || []),
+        ];
+        iconDatalist.innerHTML = all.map((k) => '<option value="' + esc(k) + '"></option>').join('');
+      }
+
+      function renderProfile() {
+        applyThemeChrome();
+        if (!state.profile || !state.data) return;
+
+        const profile = state.profile;
+        const data = state.data;
+        const login = profile.login || 'Ayush9942';
+        const hidden = new Set(Array.isArray(profile.hidden) ? profile.hidden : []);
+        const order = Array.isArray(profile.order) && profile.order.length
+          ? profile.order
+          : ['hero', 'socials', 'about', 'projects', 'stack', 'stats', 'streak', 'wave', 'buttons'];
+
+        rootEl.innerHTML = '';
+
+        for (const section of order) {
+          if (hidden.has(section)) continue;
+
+          if (section === 'hero') {
+            const div = document.createElement('div');
+            div.className = 'block';
+            const img = document.createElement('img');
+            img.className = 'full-img';
+            img.src = svgUrl('hero');
+            img.alt = (profile.hero?.greeting || "Hi, I'm") + ' ' + (profile.hero?.name || login);
+            div.appendChild(img);
+            rootEl.appendChild(div);
+          } else if (section === 'socials') {
+            const items = Array.isArray(profile.socials?.items) ? profile.socials.items : [];
+            if (!items.length) continue;
+            const layout = state.socialLayout || { sidePct: 40, items: items.map(() => 20 / items.length) };
+            const row = document.createElement('div');
+            row.className = 'block socials-row';
+
+            const leftImg = document.createElement('img');
+            leftImg.className = 'social-side';
+            leftImg.style.width = (layout.sidePct ?? 40) + '%';
+            leftImg.src = svgUrl('social-l');
+            leftImg.alt = '';
+            row.appendChild(leftImg);
+
+            items.forEach((item, idx) => {
+              const wPct = (layout.items && layout.items[idx]) || 18;
+              const img = document.createElement('img');
+              img.src = svgUrl('social-' + (idx + 1));
+              img.alt = item.label || item.icon || 'Social';
+              if (item.url) {
+                const a = document.createElement('a');
+                a.className = 'social-item';
+                a.style.width = wPct + '%';
+                a.href = item.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.appendChild(img);
+                row.appendChild(a);
+              } else {
+                const span = document.createElement('span');
+                span.className = 'social-item';
+                span.style.width = wPct + '%';
+                span.appendChild(img);
+                row.appendChild(span);
+              }
+            });
+
+            const rightImg = document.createElement('img');
+            rightImg.className = 'social-side';
+            rightImg.style.width = (layout.sidePct ?? 40) + '%';
+            rightImg.src = svgUrl('social-r');
+            rightImg.alt = '';
+            row.appendChild(rightImg);
+
+            rootEl.appendChild(row);
+          } else if (section === 'about') {
+            const div = document.createElement('div');
+            div.className = 'block';
+            const img = document.createElement('img');
+            img.className = 'full-img';
+            img.src = svgUrl('about');
+            img.alt = profile.about?.title || 'About me';
+            div.appendChild(img);
+            rootEl.appendChild(div);
+          } else if (section === 'projects') {
+            const pins = Array.isArray(data.pins) ? data.pins : [];
+            const grid = document.createElement('div');
+            grid.className = 'block projects-grid';
+            pins.forEach((repo) => {
+              const a = document.createElement('a');
+              a.href = repo.url || ('https://github.com/' + (repo.fullName || login + '/' + repo.name));
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              const img = document.createElement('img');
+              img.src = svgUrl('project-' + slugifyRepo(repo.name));
+              img.alt = repo.name || 'Repository';
+              a.appendChild(img);
+              grid.appendChild(a);
+            });
+            rootEl.appendChild(grid);
+          } else if (section === 'stack') {
+            const div = document.createElement('div');
+            div.className = 'block';
+            const img = document.createElement('img');
+            img.className = 'full-img';
+            img.src = svgUrl('stack');
+            img.alt = profile.stack?.title || 'Tech stack';
+            div.appendChild(img);
+            rootEl.appendChild(div);
+          } else if (section === 'stats') {
+            const div = document.createElement('div');
+            div.className = 'block';
+            const img = document.createElement('img');
+            img.className = 'full-img';
+            img.src = svgUrl('stats');
+            img.alt = profile.stats?.title || 'GitHub activity';
+            div.appendChild(img);
+            rootEl.appendChild(div);
+          } else if (section === 'streak') {
+            const div = document.createElement('div');
+            div.className = 'block';
+            const img = document.createElement('img');
+            img.className = 'full-img';
+            img.src = svgUrl('streak');
+            img.alt = profile.streak?.title || 'Streak';
+            div.appendChild(img);
+            rootEl.appendChild(div);
+          } else if (section === 'wave') {
+            const div = document.createElement('div');
+            div.className = 'block';
+            const img = document.createElement('img');
+            img.className = 'full-img';
+            img.src = svgUrl('wave');
+            img.alt = '';
+            div.appendChild(img);
+            rootEl.appendChild(div);
+          } else if (section === 'buttons') {
+            const items = Array.isArray(profile.buttons?.items) ? profile.buttons.items : [];
+            if (!items.length) continue;
+            const row = document.createElement('div');
+            row.className = 'block buttons-row';
+            items.forEach((btn, idx) => {
+              const img = document.createElement('img');
+              img.src = svgUrl('button-' + (idx + 1));
+              img.alt = btn.label || 'Button';
+              if (btn.url) {
+                const a = document.createElement('a');
+                a.href = btn.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.appendChild(img);
+                row.appendChild(a);
+              } else {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'svg-btn';
+                b.title = 'Open All Repositories';
+                b.addEventListener('click', openAllReposModal);
+                b.appendChild(img);
+                row.appendChild(b);
+              }
+            });
+            rootEl.appendChild(row);
+          }
+        }
+
+        const creditRow = document.createElement('div');
+        creditRow.className = 'block credit-row';
+        const creditLink = document.createElement('a');
+        creditLink.href = 'https://metawka.github.io/expressive-profile/?from=' + encodeURIComponent(login);
+        creditLink.target = '_blank';
+        creditLink.rel = 'noopener noreferrer';
+        const creditImg = document.createElement('img');
+        creditImg.src = svgUrl('credit');
+        creditImg.alt = 'Made with Expressive Profile';
+        creditLink.appendChild(creditImg);
+        creditRow.appendChild(creditLink);
+        rootEl.appendChild(creditRow);
+      }
+
+      async function apiRequest(url, options = {}) {
+        const res = await fetch(url, {
+          headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+          ...options,
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(body.error || 'Request failed (' + res.status + ')');
+        }
+        return body;
+      }
+
+      async function loadData() {
+        try {
+          const res = await apiRequest('/api/data');
+          state = res;
+          populateIconDatalist();
+          renderProfile();
+        } catch (err) {
+          showStatus(err.message, 'error');
+        }
+      }
+
+      async function persistState(nextProfile, nextData, successMsg = 'Saved and regenerated SVGs & README.md.') {
+        if (nextProfile.projects) {
+          nextProfile.projects.repos = (nextData.pins || []).map((r) => r.fullName || r.name);
+        }
+        const res = await apiRequest('/api/profile', {
+          method: 'PUT',
+          body: JSON.stringify({ profile: nextProfile, data: nextData }),
+        });
+        state = res;
+        populateIconDatalist();
+        renderProfile();
+        showStatus(successMsg, 'success');
+        return res;
+      }
+
+      // Theme switching
+      themeToggleBtn.addEventListener('click', () => {
+        const effective = getEffectiveTheme();
+        if (themeMode === 'system') themeMode = effective === 'dark' ? 'light' : 'dark';
+        else if (themeMode === 'light') themeMode = 'dark';
+        else themeMode = 'system';
+        localStorage.setItem('profile-theme', themeMode);
+        renderProfile();
+      });
+
+      media.addEventListener('change', () => {
+        if (themeMode === 'system') renderProfile();
+      });
+
+      // GitHub Sync
+      document.getElementById('sync-github-btn').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        showStatus('Syncing live data from GitHub...');
+        try {
+          const res = await apiRequest('/api/github/sync', {
+            method: 'POST',
+            body: JSON.stringify({ login: state.profile?.login }),
+          });
+          state = res;
+          populateIconDatalist();
+          renderProfile();
+          const warnMsg = res.warnings && res.warnings.length ? ' (' + res.warnings.join('; ') + ')' : '';
+          showStatus('Synced live GitHub stats & repositories.' + warnMsg, 'success');
+        } catch (err) {
+          showStatus('GitHub sync failed: ' + err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // All Repositories Modal
+      function openAllReposModal() {
+        allReposModal.classList.add('open');
+        renderAllReposList();
+      }
+
+      function closeAllReposModal() {
+        allReposModal.classList.remove('open');
+      }
+
+      document.getElementById('open-all-repos-btn').addEventListener('click', openAllReposModal);
+      document.getElementById('close-all-repos-btn').addEventListener('click', closeAllReposModal);
+      allReposSearch.addEventListener('input', renderAllReposList);
+
+      async function quickFetchAndAdd(putFirst) {
+        const spec = quickFetchInput.value.trim();
+        if (!spec) return showStatus('Enter a GitHub URL or owner/repo.', 'error');
+        showStatus('Fetching ' + spec + ' from GitHub...');
+        try {
+          const { repo } = await apiRequest('/api/github/fetch-repo', {
+            method: 'POST',
+            body: JSON.stringify({ repo: spec, defaultOwner: state.profile?.login }),
+          });
+          const nextProfile = structuredClone(state.profile);
+          const nextData = structuredClone(state.data);
+          const k = repoKey(repo);
+
+          nextData.all = (nextData.all || []).filter((r) => repoKey(r) !== k);
+          nextData.all.unshift(repo);
+
+          nextData.pins = (nextData.pins || []).filter((r) => repoKey(r) !== k);
+          if (putFirst) nextData.pins.unshift(repo);
+          else nextData.pins.push(repo);
+
+          await persistState(nextProfile, nextData, 'Fetched ' + (repo.fullName || repo.name) + ' and regenerated cards.');
+          quickFetchInput.value = '';
+          renderAllReposList();
+        } catch (err) {
+          showStatus(err.message, 'error');
+        }
+      }
+
+      document.getElementById('quick-fetch-first-btn').addEventListener('click', () => quickFetchAndAdd(true));
+      document.getElementById('quick-fetch-add-btn').addEventListener('click', () => quickFetchAndAdd(false));
+
+      function renderAllReposList() {
+        if (!state.data) return;
+        const q = allReposSearch.value.trim().toLowerCase();
+        const pins = state.data.pins || [];
+        const pinKeys = new Set(pins.map(repoKey));
+        const all = (state.data.all || []).filter((r) => {
+          if (!q) return true;
+          return (
+            String(r.name || '').toLowerCase().includes(q) ||
+            String(r.fullName || '').toLowerCase().includes(q) ||
+            String(r.language || '').toLowerCase().includes(q) ||
+            String(r.text || '').toLowerCase().includes(q)
+          );
+        });
+
+        allReposList.innerHTML = '';
+        if (!all.length) {
+          allReposList.innerHTML = '<p class="muted-note">No matching repositories.</p>';
+          return;
+        }
+
+        all.forEach((repo) => {
+          const k = repoKey(repo);
+          const isPinned = pinKeys.has(k);
+          const isFirst = pins[0] && repoKey(pins[0]) === k;
+
+          const card = document.createElement('div');
+          card.className = 'repo-item-card';
+
+          const head = document.createElement('div');
+          head.className = 'repo-item-head';
+          head.innerHTML =
+            '<div><strong>' + esc(repo.fullName || repo.name) + '</strong> ' +
+            (repo.language ? '<span class="badge">' + esc(repo.language) + '</span> ' : '') +
+            '<span class="badge">&#9733; ' + esc(repo.stars ?? 0) + '</span>' +
+            (isFirst ? ' <span class="badge">Featured #1</span>' : isPinned ? ' <span class="badge">Featured</span>' : '') +
+            '</div>';
+
+          const actions = document.createElement('div');
+          actions.className = 'toolbar-group';
+
+          const btnFirst = document.createElement('button');
+          btnFirst.type = 'button';
+          btnFirst.className = 'btn btn-primary btn-sm';
+          btnFirst.textContent = 'Feature First';
+          btnFirst.disabled = isFirst;
+          btnFirst.addEventListener('click', async () => {
+            const nextProfile = structuredClone(state.profile);
+            const nextData = structuredClone(state.data);
+            nextData.pins = [repo, ...(nextData.pins || []).filter((r) => repoKey(r) !== k)];
+            await persistState(nextProfile, nextData, 'Moved ' + repo.name + ' to first in repositories.');
+            renderAllReposList();
+          });
+
+          const btnToggle = document.createElement('button');
+          btnToggle.type = 'button';
+          btnToggle.className = 'btn btn-sm';
+          btnToggle.textContent = isPinned ? 'Unfeature' : 'Feature';
+          btnToggle.addEventListener('click', async () => {
+            const nextProfile = structuredClone(state.profile);
+            const nextData = structuredClone(state.data);
+            if (isPinned) {
+              nextData.pins = (nextData.pins || []).filter((r) => repoKey(r) !== k);
+            } else {
+              nextData.pins = [...(nextData.pins || []), repo];
+            }
+            await persistState(nextProfile, nextData, (isPinned ? 'Removed ' : 'Added ') + repo.name + ' in featured repositories.');
+            renderAllReposList();
+          });
+
+          const btnRefresh = document.createElement('button');
+          btnRefresh.type = 'button';
+          btnRefresh.className = 'btn btn-sm';
+          btnRefresh.textContent = 'Fetch Live';
+          btnRefresh.addEventListener('click', async () => {
+            try {
+              const spec = repo.fullName || repo.url || repo.name;
+              const { repo: fresh } = await apiRequest('/api/github/fetch-repo', {
+                method: 'POST',
+                body: JSON.stringify({ repo: spec, defaultOwner: state.profile?.login }),
+              });
+              const nextProfile = structuredClone(state.profile);
+              const nextData = structuredClone(state.data);
+              nextData.all = (nextData.all || []).map((r) => (repoKey(r) === k ? fresh : r));
+              nextData.pins = (nextData.pins || []).map((r) => (repoKey(r) === k ? fresh : r));
+              await persistState(nextProfile, nextData, 'Refreshed ' + (fresh.fullName || fresh.name) + ' from GitHub.');
+              renderAllReposList();
+            } catch (err) {
+              showStatus(err.message, 'error');
+            }
+          });
+
+          const btnRemove = document.createElement('button');
+          btnRemove.type = 'button';
+          btnRemove.className = 'btn btn-sm btn-danger';
+          btnRemove.textContent = 'Remove';
+          btnRemove.addEventListener('click', async () => {
+            const nextProfile = structuredClone(state.profile);
+            const nextData = structuredClone(state.data);
+            nextData.all = (nextData.all || []).filter((r) => repoKey(r) !== k);
+            nextData.pins = (nextData.pins || []).filter((r) => repoKey(r) !== k);
+            await persistState(nextProfile, nextData, 'Removed ' + repo.name + ' from repositories.');
+            renderAllReposList();
+          });
+
+          actions.append(btnFirst, btnToggle, btnRefresh, btnRemove);
+          head.appendChild(actions);
+
+          const desc = document.createElement('p');
+          desc.className = 'muted-note';
+          desc.textContent = repo.text || 'No description yet.';
+
+          card.append(head, desc);
+          allReposList.appendChild(card);
+        });
+      }
+
+      // Full Profile & Data Editor Modal
+      function openEditorModal() {
+        draftProfile = structuredClone(state.profile);
+        draftData = structuredClone(state.data);
+        editorModal.classList.add('open');
+        renderEditorTab();
+      }
+
+      function closeEditorModal() {
+        editorModal.classList.remove('open');
+      }
+
+      document.getElementById('open-editor-btn').addEventListener('click', openEditorModal);
+      document.getElementById('close-editor-btn').addEventListener('click', closeEditorModal);
+      document.getElementById('discard-editor-btn').addEventListener('click', closeEditorModal);
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeTab = btn.dataset.tab;
+          renderEditorTab();
+        });
+      });
+
+      document.getElementById('save-editor-btn').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        try {
+          if (activeTab === 'raw') {
+            const pArea = document.getElementById('raw-profile-json');
+            const dArea = document.getElementById('raw-data-json');
+            if (pArea && dArea) {
+              draftProfile = JSON.parse(pArea.value);
+              draftData = JSON.parse(dArea.value);
+            }
+          }
+          await persistState(draftProfile, draftData);
+          closeEditorModal();
+        } catch (err) {
+          showStatus('Save error: ' + err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      function renderEditorTab() {
+        if (!draftProfile || !draftData) return;
+        editorBody.innerHTML = '';
+        if (activeTab === 'repos') renderReposTab();
+        else if (activeTab === 'hero') renderHeroTab();
+        else if (activeTab === 'about') renderAboutTab();
+        else if (activeTab === 'stats') renderStatsTab();
+        else if (activeTab === 'raw') renderRawTab();
+      }
+
+      function makeRepoEditorCard(repo, idx, listName) {
+        const list = draftData[listName];
+        const card = document.createElement('div');
+        card.className = 'repo-item-card';
+
+        const head = document.createElement('div');
+        head.className = 'repo-item-head';
+        head.innerHTML = '<div><strong>#' + (idx + 1) + ' ' + esc(repo.fullName || repo.name || 'New Repo') + '</strong></div>';
+
+        const controls = document.createElement('div');
+        controls.className = 'toolbar-group';
+
+        if (listName === 'pins') {
+          const topBtn = document.createElement('button');
+          topBtn.type = 'button';
+          topBtn.className = 'btn btn-sm btn-tonal';
+          topBtn.textContent = 'First';
+          topBtn.disabled = idx === 0;
+          topBtn.addEventListener('click', () => {
+            const [item] = list.splice(idx, 1);
+            list.unshift(item);
+            renderEditorTab();
+          });
+
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.className = 'btn btn-sm';
+          upBtn.textContent = '↑';
+          upBtn.disabled = idx === 0;
+          upBtn.addEventListener('click', () => {
+            [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
+            renderEditorTab();
+          });
+
+          const downBtn = document.createElement('button');
+          downBtn.type = 'button';
+          downBtn.className = 'btn btn-sm';
+          downBtn.textContent = '↓';
+          downBtn.disabled = idx === list.length - 1;
+          downBtn.addEventListener('click', () => {
+            [list[idx + 1], list[idx]] = [list[idx], list[idx + 1]];
+            renderEditorTab();
+          });
+          controls.append(topBtn, upBtn, downBtn);
+        } else {
+          const featBtn = document.createElement('button');
+          featBtn.type = 'button';
+          featBtn.className = 'btn btn-sm btn-tonal';
+          featBtn.textContent = 'Add to Featured First';
+          featBtn.addEventListener('click', () => {
+            const k = repoKey(repo);
+            draftData.pins = [structuredClone(repo), ...(draftData.pins || []).filter((r) => repoKey(r) !== k)];
+            renderEditorTab();
+          });
+          controls.appendChild(featBtn);
+        }
+
+        const fetchBtn = document.createElement('button');
+        fetchBtn.type = 'button';
+        fetchBtn.className = 'btn btn-sm';
+        fetchBtn.textContent = 'Fetch Live';
+        fetchBtn.addEventListener('click', async () => {
+          const spec = repo.fullName || repo.url || repo.name;
+          if (!spec) return;
+          fetchBtn.disabled = true;
+          try {
+            const { repo: fresh } = await apiRequest('/api/github/fetch-repo', {
+              method: 'POST',
+              body: JSON.stringify({ repo: spec, defaultOwner: draftProfile.login }),
+            });
+            list[idx] = fresh;
+            renderEditorTab();
+            showStatus('Fetched live data for ' + (fresh.fullName || fresh.name), 'success');
+          } catch (err) {
+            showStatus(err.message, 'error');
+          } finally {
+            fetchBtn.disabled = false;
+          }
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-sm btn-danger';
+        delBtn.textContent = 'Remove';
+        delBtn.addEventListener('click', () => {
+          list.splice(idx, 1);
+          renderEditorTab();
+        });
+
+        controls.append(fetchBtn, delBtn);
+        head.appendChild(controls);
+        card.appendChild(head);
+
+        const grid = document.createElement('div');
+        grid.className = 'form-grid';
+
+        const fields = [
+          { key: 'name', label: 'Name', type: 'text' },
+          { key: 'fullName', label: 'Full Name (owner/repo)', type: 'text' },
+          { key: 'url', label: 'Repository URL', type: 'url' },
+          { key: 'language', label: 'Language', type: 'text' },
+          { key: 'stars', label: 'Stars', type: 'number' },
+        ];
+
+        fields.forEach((f) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'field';
+          const lbl = document.createElement('label');
+          lbl.textContent = f.label;
+          const inp = document.createElement('input');
+          inp.type = f.type;
+          inp.value = repo[f.key] ?? '';
+          inp.addEventListener('input', () => {
+            repo[f.key] = f.type === 'number' ? Number(inp.value || 0) : (f.key === 'language' && !inp.value.trim() ? null : inp.value);
+          });
+          wrap.append(lbl, inp);
+          grid.appendChild(wrap);
+        });
+
+        const forkWrap = document.createElement('div');
+        forkWrap.className = 'field';
+        forkWrap.innerHTML = '<label>Fork</label>';
+        const forkSel = document.createElement('select');
+        forkSel.innerHTML = '<option value="false">No (Original)</option><option value="true">Yes (Fork)</option>';
+        forkSel.value = repo.fork ? 'true' : 'false';
+        forkSel.addEventListener('change', () => {
+          repo.fork = forkSel.value === 'true';
+        });
+        forkWrap.appendChild(forkSel);
+        grid.appendChild(forkWrap);
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'field full';
+        const textLbl = document.createElement('label');
+        textLbl.textContent = 'Description';
+        const textInp = document.createElement('textarea');
+        textInp.value = repo.text || '';
+        textInp.addEventListener('input', () => {
+          repo.text = textInp.value;
+        });
+        textWrap.append(textLbl, textInp);
+        grid.appendChild(textWrap);
+
+        card.appendChild(grid);
+        return card;
+      }
+
+      function renderReposTab() {
+        const fetchBox = document.createElement('div');
+        fetchBox.className = 'section-card';
+        fetchBox.innerHTML = '<h3>Fetch GitHub Repository</h3>';
+        const row = document.createElement('div');
+        row.className = 'row-flex';
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.placeholder = 'https://github.com/owner/repo or owner/repo';
+        const addFirstBtn = document.createElement('button');
+        addFirstBtn.type = 'button';
+        addFirstBtn.className = 'btn btn-primary btn-sm';
+        addFirstBtn.textContent = 'Fetch & Add First';
+        const addEndBtn = document.createElement('button');
+        addEndBtn.type = 'button';
+        addEndBtn.className = 'btn btn-tonal btn-sm';
+        addEndBtn.textContent = 'Fetch & Add';
+
+        async function doFetch(first) {
+          const spec = inp.value.trim();
+          if (!spec) return showStatus('Enter a GitHub repository URL or owner/repo.', 'error');
+          addFirstBtn.disabled = addEndBtn.disabled = true;
+          try {
+            const { repo } = await apiRequest('/api/github/fetch-repo', {
+              method: 'POST',
+              body: JSON.stringify({ repo: spec, defaultOwner: draftProfile.login }),
+            });
+            const k = repoKey(repo);
+            draftData.pins = (draftData.pins || []).filter((r) => repoKey(r) !== k);
+            if (first) draftData.pins.unshift(repo);
+            else draftData.pins.push(repo);
+            draftData.all = (draftData.all || []).filter((r) => repoKey(r) !== k);
+            draftData.all.unshift(structuredClone(repo));
+            renderEditorTab();
+            showStatus('Added ' + (repo.fullName || repo.name) + ' to draft. Click Save & Regenerate to apply.', 'success');
+          } catch (err) {
+            showStatus(err.message, 'error');
+          } finally {
+            addFirstBtn.disabled = addEndBtn.disabled = false;
+          }
+        }
+
+        addFirstBtn.addEventListener('click', () => doFetch(true));
+        addEndBtn.addEventListener('click', () => doFetch(false));
+        row.append(inp, addFirstBtn, addEndBtn);
+        fetchBox.appendChild(row);
+        editorBody.appendChild(fetchBox);
+
+        const pinsSec = document.createElement('div');
+        pinsSec.className = 'section-card';
+        const pinsHeader = document.createElement('h3');
+        pinsHeader.innerHTML = '<span>Featured Repositories (pins — shown on profile)</span>';
+        const addManualPin = document.createElement('button');
+        addManualPin.type = 'button';
+        addManualPin.className = 'btn btn-sm';
+        addManualPin.textContent = '+ Add Manual Repo';
+        addManualPin.addEventListener('click', () => {
+          draftData.pins = draftData.pins || [];
+          draftData.pins.push({ name: 'new-repo', url: '', text: '', fork: false, stars: 0, language: 'TypeScript', topics: [] });
+          renderEditorTab();
+        });
+        pinsHeader.appendChild(addManualPin);
+        pinsSec.appendChild(pinsHeader);
+
+        (draftData.pins || []).forEach((repo, idx) => {
+          pinsSec.appendChild(makeRepoEditorCard(repo, idx, 'pins'));
+        });
+        editorBody.appendChild(pinsSec);
+
+        const allSec = document.createElement('div');
+        allSec.className = 'section-card';
+        const allHeader = document.createElement('h3');
+        allHeader.innerHTML = '<span>All Repositories Catalog (' + (draftData.all || []).length + ')</span>';
+        const addManualAll = document.createElement('button');
+        addManualAll.type = 'button';
+        addManualAll.className = 'btn btn-sm';
+        addManualAll.textContent = '+ Add to All';
+        addManualAll.addEventListener('click', () => {
+          draftData.all = draftData.all || [];
+          draftData.all.unshift({ name: 'new-repo', url: '', text: '', fork: false, stars: 0, language: 'TypeScript', topics: [] });
+          renderEditorTab();
+        });
+        allHeader.appendChild(addManualAll);
+        allSec.appendChild(allHeader);
+
+        (draftData.all || []).forEach((repo, idx) => {
+          allSec.appendChild(makeRepoEditorCard(repo, idx, 'all'));
+        });
+        editorBody.appendChild(allSec);
+      }
+
+      function renderHeroTab() {
+        draftProfile.hero = draftProfile.hero || {};
+        draftProfile.socials = draftProfile.socials || { items: [] };
+        draftProfile.buttons = draftProfile.buttons || { items: [] };
+
+        const heroCard = document.createElement('div');
+        heroCard.className = 'section-card';
+        const h3 = document.createElement('h3');
+        h3.innerHTML = '<span>Hero &amp; GitHub Identity</span>';
+        const fetchUserBtn = document.createElement('button');
+        fetchUserBtn.type = 'button';
+        fetchUserBtn.className = 'btn btn-sm btn-tonal';
+        fetchUserBtn.textContent = 'Fetch GitHub User Info';
+        fetchUserBtn.addEventListener('click', async () => {
+          fetchUserBtn.disabled = true;
+          try {
+            const { user } = await apiRequest('/api/github/fetch-user', {
+              method: 'POST',
+              body: JSON.stringify({ login: draftProfile.login }),
+            });
+            draftProfile.login = user.login;
+            if (user.name) draftProfile.hero.name = user.name;
+            if (user.bio) draftProfile.hero.subtitle = user.bio;
+            if (user.avatarUrl) draftProfile.hero.avatarUrl = user.avatarUrl;
+            draftData.followers = user.followers;
+            draftData.repos = user.repos;
+            renderEditorTab();
+            showStatus('Fetched user profile for ' + user.login, 'success');
+          } catch (err) {
+            showStatus(err.message, 'error');
+          } finally {
+            fetchUserBtn.disabled = false;
+          }
+        });
+        h3.appendChild(fetchUserBtn);
+        heroCard.appendChild(h3);
+
+        const grid = document.createElement('div');
+        grid.className = 'form-grid';
+        const pairs = [
+          { obj: draftProfile, key: 'login', label: 'GitHub Login' },
+          { obj: draftProfile.hero, key: 'greeting', label: 'Greeting' },
+          { obj: draftProfile.hero, key: 'name', label: 'Display Name' },
+          { obj: draftProfile.hero, key: 'avatarUrl', label: 'Custom Avatar URL (blank = embedded)' },
+        ];
+        pairs.forEach((p) => {
+          const f = document.createElement('div');
+          f.className = 'field';
+          f.innerHTML = '<label>' + esc(p.label) + '</label>';
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.value = p.obj[p.key] || '';
+          inp.addEventListener('input', () => {
+            if (p.key === 'avatarUrl' && !inp.value.trim()) delete p.obj.avatarUrl;
+            else p.obj[p.key] = inp.value;
+          });
+          f.appendChild(inp);
+          grid.appendChild(f);
+        });
+
+        const subWrap = document.createElement('div');
+        subWrap.className = 'field full';
+        subWrap.innerHTML = '<label>Hero Subtitle</label>';
+        const subInp = document.createElement('input');
+        subInp.type = 'text';
+        subInp.value = draftProfile.hero.subtitle || '';
+        subInp.addEventListener('input', () => { draftProfile.hero.subtitle = subInp.value; });
+        subWrap.appendChild(subInp);
+        grid.appendChild(subWrap);
+        heroCard.appendChild(grid);
+        editorBody.appendChild(heroCard);
+
+        // Hero Chips
+        const chipsCard = document.createElement('div');
+        chipsCard.className = 'section-card';
+        const chHead = document.createElement('h3');
+        chHead.innerHTML = '<span>Hero Chips</span>';
+        const addChipBtn = document.createElement('button');
+        addChipBtn.type = 'button';
+        addChipBtn.className = 'btn btn-sm';
+        addChipBtn.textContent = '+ Add Chip';
+        addChipBtn.addEventListener('click', () => {
+          draftProfile.hero.chips = draftProfile.hero.chips || [];
+          draftProfile.hero.chips.push({ icon: 'code', label: 'New chip' });
+          renderEditorTab();
+        });
+        chHead.appendChild(addChipBtn);
+        chipsCard.appendChild(chHead);
+
+        (draftProfile.hero.chips || []).forEach((chip, idx) => {
+          const row = document.createElement('div');
+          row.className = 'row-flex';
+          row.style.marginBottom = '8px';
+          const iconInp = document.createElement('input');
+          iconInp.type = 'text';
+          iconInp.setAttribute('list', 'icon-options');
+          iconInp.placeholder = 'Icon (e.g. location_on)';
+          iconInp.value = chip.icon || '';
+          iconInp.addEventListener('input', () => { chip.icon = iconInp.value; });
+
+          const lblInp = document.createElement('input');
+          lblInp.type = 'text';
+          lblInp.placeholder = 'Label';
+          lblInp.value = chip.label || '';
+          lblInp.addEventListener('input', () => { chip.label = lblInp.value; });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-sm btn-danger';
+          delBtn.textContent = 'Remove';
+          delBtn.addEventListener('click', () => {
+            draftProfile.hero.chips.splice(idx, 1);
+            renderEditorTab();
+          });
+
+          row.append(iconInp, lblInp, delBtn);
+          chipsCard.appendChild(row);
+        });
+        editorBody.appendChild(chipsCard);
+
+        // Socials
+        const socCard = document.createElement('div');
+        socCard.className = 'section-card';
+        const socHead = document.createElement('h3');
+        socHead.innerHTML = '<span>Social Links</span>';
+        const addSocBtn = document.createElement('button');
+        addSocBtn.type = 'button';
+        addSocBtn.className = 'btn btn-sm';
+        addSocBtn.textContent = '+ Add Social';
+        addSocBtn.addEventListener('click', () => {
+          draftProfile.socials.items.push({ icon: 'brand:discord', label: 'Discord', url: 'https://discord.com' });
+          renderEditorTab();
+        });
+        socHead.appendChild(addSocBtn);
+        socCard.appendChild(socHead);
+
+        (draftProfile.socials.items || []).forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'row-flex';
+          row.style.marginBottom = '8px';
+
+          const iconInp = document.createElement('input');
+          iconInp.type = 'text';
+          iconInp.setAttribute('list', 'icon-options');
+          iconInp.placeholder = 'Icon (e.g. brand:telegram)';
+          iconInp.value = item.icon || '';
+          iconInp.addEventListener('input', () => { item.icon = iconInp.value; });
+
+          const lblInp = document.createElement('input');
+          lblInp.type = 'text';
+          lblInp.placeholder = 'Label (optional)';
+          lblInp.value = item.label || '';
+          lblInp.addEventListener('input', () => {
+            if (!lblInp.value.trim()) delete item.label;
+            else item.label = lblInp.value;
+          });
+
+          const urlInp = document.createElement('input');
+          urlInp.type = 'url';
+          urlInp.placeholder = 'URL';
+          urlInp.value = item.url || '';
+          urlInp.addEventListener('input', () => { item.url = urlInp.value; });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-sm btn-danger';
+          delBtn.textContent = 'Remove';
+          delBtn.addEventListener('click', () => {
+            draftProfile.socials.items.splice(idx, 1);
+            renderEditorTab();
+          });
+
+          row.append(iconInp, lblInp, urlInp, delBtn);
+          socCard.appendChild(row);
+        });
+        editorBody.appendChild(socCard);
+
+        // Footer Buttons
+        const btnCard = document.createElement('div');
+        btnCard.className = 'section-card';
+        const btnHead = document.createElement('h3');
+        btnHead.innerHTML = '<span>Action Buttons (blank URL opens All Repositories modal)</span>';
+        const addBtnBtn = document.createElement('button');
+        addBtnBtn.type = 'button';
+        addBtnBtn.className = 'btn btn-sm';
+        addBtnBtn.textContent = '+ Add Button';
+        addBtnBtn.addEventListener('click', () => {
+          draftProfile.buttons.items.push({ icon: 'language', label: 'New link', url: 'https://example.com', style: 'tonal' });
+          renderEditorTab();
+        });
+        btnHead.appendChild(addBtnBtn);
+        btnCard.appendChild(btnHead);
+
+        (draftProfile.buttons.items || []).forEach((b, idx) => {
+          const row = document.createElement('div');
+          row.className = 'row-flex';
+          row.style.marginBottom = '8px';
+
+          const iconInp = document.createElement('input');
+          iconInp.type = 'text';
+          iconInp.setAttribute('list', 'icon-options');
+          iconInp.placeholder = 'Icon';
+          iconInp.value = b.icon || '';
+          iconInp.addEventListener('input', () => { b.icon = iconInp.value; });
+
+          const lblInp = document.createElement('input');
+          lblInp.type = 'text';
+          lblInp.placeholder = 'Label';
+          lblInp.value = b.label || '';
+          lblInp.addEventListener('input', () => { b.label = lblInp.value; });
+
+          const urlInp = document.createElement('input');
+          urlInp.type = 'text';
+          urlInp.placeholder = 'URL (optional)';
+          urlInp.value = b.url || '';
+          urlInp.addEventListener('input', () => { b.url = urlInp.value; });
+
+          const styleSel = document.createElement('select');
+          styleSel.innerHTML = '<option value="filled">filled</option><option value="tonal">tonal</option>';
+          styleSel.value = b.style || 'filled';
+          styleSel.addEventListener('change', () => { b.style = styleSel.value; });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-sm btn-danger';
+          delBtn.textContent = 'Remove';
+          delBtn.addEventListener('click', () => {
+            draftProfile.buttons.items.splice(idx, 1);
+            renderEditorTab();
+          });
+
+          row.append(iconInp, lblInp, urlInp, styleSel, delBtn);
+          btnCard.appendChild(row);
+        });
+        editorBody.appendChild(btnCard);
+      }
+
+      function renderAboutTab() {
+        draftProfile.about = draftProfile.about || { title: 'About me', items: [] };
+        draftProfile.stack = draftProfile.stack || { title: 'Tech stack', groups: [] };
+
+        const aboutCard = document.createElement('div');
+        aboutCard.className = 'section-card';
+        const ah = document.createElement('h3');
+        ah.innerHTML = '<span>About Section</span>';
+        const addAbout = document.createElement('button');
+        addAbout.type = 'button';
+        addAbout.className = 'btn btn-sm';
+        addAbout.textContent = '+ Add Item';
+        addAbout.addEventListener('click', () => {
+          draftProfile.about.items.push({ icon: 'person', label: 'New detail' });
+          renderEditorTab();
+        });
+        ah.appendChild(addAbout);
+        aboutCard.appendChild(ah);
+
+        const titleWrap = document.createElement('div');
+        titleWrap.className = 'field';
+        titleWrap.innerHTML = '<label>Section Title</label>';
+        const titleInp = document.createElement('input');
+        titleInp.type = 'text';
+        titleInp.value = draftProfile.about.title || '';
+        titleInp.addEventListener('input', () => { draftProfile.about.title = titleInp.value; });
+        titleWrap.appendChild(titleInp);
+        aboutCard.appendChild(titleWrap);
+
+        (draftProfile.about.items || []).forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'row-flex';
+          row.style.marginBottom = '8px';
+
+          const iconInp = document.createElement('input');
+          iconInp.type = 'text';
+          iconInp.setAttribute('list', 'icon-options');
+          iconInp.value = item.icon || '';
+          iconInp.placeholder = 'Icon';
+          iconInp.addEventListener('input', () => { item.icon = iconInp.value; });
+
+          const lblInp = document.createElement('input');
+          lblInp.type = 'text';
+          lblInp.value = item.label || '';
+          lblInp.placeholder = 'Text';
+          lblInp.addEventListener('input', () => { item.label = lblInp.value; });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-sm btn-danger';
+          delBtn.textContent = 'Remove';
+          delBtn.addEventListener('click', () => {
+            draftProfile.about.items.splice(idx, 1);
+            renderEditorTab();
+          });
+
+          row.append(iconInp, lblInp, delBtn);
+          aboutCard.appendChild(row);
+        });
+        editorBody.appendChild(aboutCard);
+
+        // Stack
+        const stackCard = document.createElement('div');
+        stackCard.className = 'section-card';
+        const sh = document.createElement('h3');
+        sh.innerHTML = '<span>Tech Stack</span>';
+        const addGroupBtn = document.createElement('button');
+        addGroupBtn.type = 'button';
+        addGroupBtn.className = 'btn btn-sm';
+        addGroupBtn.textContent = '+ Add Group';
+        addGroupBtn.addEventListener('click', () => {
+          draftProfile.stack.groups.push({ title: 'Other', items: [] });
+          renderEditorTab();
+        });
+        sh.appendChild(addGroupBtn);
+        stackCard.appendChild(sh);
+
+        const sTitleWrap = document.createElement('div');
+        sTitleWrap.className = 'field';
+        sTitleWrap.innerHTML = '<label>Section Title</label>';
+        const sTitleInp = document.createElement('input');
+        sTitleInp.type = 'text';
+        sTitleInp.value = draftProfile.stack.title || '';
+        sTitleInp.addEventListener('input', () => { draftProfile.stack.title = sTitleInp.value; });
+        sTitleWrap.appendChild(sTitleInp);
+        stackCard.appendChild(sTitleWrap);
+
+        (draftProfile.stack.groups || []).forEach((grp, gIdx) => {
+          const gBox = document.createElement('div');
+          gBox.className = 'repo-item-card';
+          const gh = document.createElement('div');
+          gh.className = 'row-flex';
+          gh.style.marginBottom = '10px';
+          const gInp = document.createElement('input');
+          gInp.type = 'text';
+          gInp.value = grp.title || '';
+          gInp.placeholder = 'Group title';
+          gInp.addEventListener('input', () => { grp.title = gInp.value; });
+
+          const addTechBtn = document.createElement('button');
+          addTechBtn.type = 'button';
+          addTechBtn.className = 'btn btn-sm';
+          addTechBtn.textContent = '+ Add Tech';
+          addTechBtn.addEventListener('click', () => {
+            grp.items = grp.items || [];
+            grp.items.push({ icon: 'brand:kotlin', label: 'Kotlin' });
+            renderEditorTab();
+          });
+
+          const delGrpBtn = document.createElement('button');
+          delGrpBtn.type = 'button';
+          delGrpBtn.className = 'btn btn-sm btn-danger';
+          delGrpBtn.textContent = 'Delete Group';
+          delGrpBtn.addEventListener('click', () => {
+            draftProfile.stack.groups.splice(gIdx, 1);
+            renderEditorTab();
+          });
+
+          gh.append(gInp, addTechBtn, delGrpBtn);
+          gBox.appendChild(gh);
+
+          (grp.items || []).forEach((tech, tIdx) => {
+            const row = document.createElement('div');
+            row.className = 'row-flex';
+            row.style.marginBottom = '6px';
+            const iconInp = document.createElement('input');
+            iconInp.type = 'text';
+            iconInp.setAttribute('list', 'icon-options');
+            iconInp.value = tech.icon || '';
+            iconInp.placeholder = 'Icon (e.g. brand:kotlin)';
+            iconInp.addEventListener('input', () => { tech.icon = iconInp.value; });
+
+            const lblInp = document.createElement('input');
+            lblInp.type = 'text';
+            lblInp.value = tech.label || '';
+            lblInp.placeholder = 'Label';
+            lblInp.addEventListener('input', () => { tech.label = lblInp.value; });
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-sm btn-danger';
+            delBtn.textContent = 'Remove';
+            delBtn.addEventListener('click', () => {
+              grp.items.splice(tIdx, 1);
+              renderEditorTab();
+            });
+
+            row.append(iconInp, lblInp, delBtn);
+            gBox.appendChild(row);
+          });
+
+          stackCard.appendChild(gBox);
+        });
+        editorBody.appendChild(stackCard);
+      }
+
+      function renderStatsTab() {
+        draftProfile.stats = draftProfile.stats || {};
+        draftProfile.streak = draftProfile.streak || {};
+        draftData.streak = draftData.streak || { current: 0, longest: 0 };
+
+        const countsCard = document.createElement('div');
+        countsCard.className = 'section-card';
+        countsCard.innerHTML = '<h3>Stats &amp; Streak Values</h3>';
+        const cGrid = document.createElement('div');
+        cGrid.className = 'form-grid';
+
+        const numFields = [
+          { obj: draftData, key: 'stars', label: 'Stars earned' },
+          { obj: draftData, key: 'contributions', label: 'Contributions this year' },
+          { obj: draftData, key: 'repos', label: 'Public repos' },
+          { obj: draftData, key: 'followers', label: 'Followers' },
+          { obj: draftData.streak, key: 'current', label: 'Current streak (days)' },
+          { obj: draftData.streak, key: 'longest', label: 'Longest streak (days)' },
+        ];
+
+        numFields.forEach((nf) => {
+          const f = document.createElement('div');
+          f.className = 'field';
+          f.innerHTML = '<label>' + esc(nf.label) + '</label>';
+          const inp = document.createElement('input');
+          inp.type = 'number';
+          inp.value = nf.obj[nf.key] ?? 0;
+          inp.addEventListener('input', () => { nf.obj[nf.key] = Number(inp.value || 0); });
+          f.appendChild(inp);
+          cGrid.appendChild(f);
+        });
+        countsCard.appendChild(cGrid);
+        editorBody.appendChild(countsCard);
+
+        // Labels
+        const lblCard = document.createElement('div');
+        lblCard.className = 'section-card';
+        lblCard.innerHTML = '<h3>Stats &amp; Streak Labels</h3>';
+        const lGrid = document.createElement('div');
+        lGrid.className = 'form-grid';
+
+        const labelFields = [
+          { obj: draftProfile.stats, key: 'title', label: 'Stats card title' },
+          { obj: draftProfile.stats, key: 'calendar', label: 'Calendar heading' },
+          { obj: draftProfile.stats, key: 'weekdays', label: 'Weekdays (7 chars)' },
+          { obj: draftProfile.stats, key: 'languages', label: 'Languages heading' },
+          { obj: draftProfile.streak, key: 'title', label: 'Streak card title' },
+          { obj: draftProfile.streak, key: 'days', label: 'Days unit label' },
+        ];
+        labelFields.forEach((lf) => {
+          const f = document.createElement('div');
+          f.className = 'field';
+          f.innerHTML = '<label>' + esc(lf.label) + '</label>';
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.value = lf.obj[lf.key] || '';
+          inp.addEventListener('input', () => { lf.obj[lf.key] = inp.value; });
+          f.appendChild(inp);
+          lGrid.appendChild(f);
+        });
+
+        const showLangWrap = document.createElement('div');
+        showLangWrap.className = 'field full';
+        const showLangLbl = document.createElement('label');
+        const showLangCb = document.createElement('input');
+        showLangCb.type = 'checkbox';
+        showLangCb.checked = draftProfile.stats.showLanguages !== false;
+        showLangCb.addEventListener('change', () => { draftProfile.stats.showLanguages = showLangCb.checked; });
+        showLangLbl.append(showLangCb, ' Show Languages bar');
+        showLangWrap.appendChild(showLangLbl);
+        lGrid.appendChild(showLangWrap);
+
+        lblCard.appendChild(lGrid);
+        editorBody.appendChild(lblCard);
+
+        // Languages
+        const langCard = document.createElement('div');
+        langCard.className = 'section-card';
+        const lh = document.createElement('h3');
+        lh.innerHTML = '<span>Language Breakdown (bytes/weight)</span>';
+        const addLangBtn = document.createElement('button');
+        addLangBtn.type = 'button';
+        addLangBtn.className = 'btn btn-sm';
+        addLangBtn.textContent = '+ Add Language';
+        addLangBtn.addEventListener('click', () => {
+          draftData.languages = draftData.languages || [];
+          draftData.languages.push(['Rust', 10000]);
+          renderEditorTab();
+        });
+        lh.appendChild(addLangBtn);
+        langCard.appendChild(lh);
+
+        (draftData.languages || []).forEach((pair, idx) => {
+          const row = document.createElement('div');
+          row.className = 'row-flex';
+          row.style.marginBottom = '6px';
+          const nameInp = document.createElement('input');
+          nameInp.type = 'text';
+          nameInp.value = pair[0] || '';
+          nameInp.addEventListener('input', () => { pair[0] = nameInp.value; });
+
+          const valInp = document.createElement('input');
+          valInp.type = 'number';
+          valInp.value = pair[1] ?? 0;
+          valInp.addEventListener('input', () => { pair[1] = Number(valInp.value || 0); });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-sm btn-danger';
+          delBtn.textContent = 'Remove';
+          delBtn.addEventListener('click', () => {
+            draftData.languages.splice(idx, 1);
+            renderEditorTab();
+          });
+
+          row.append(nameInp, valInp, delBtn);
+          langCard.appendChild(row);
+        });
+        editorBody.appendChild(langCard);
+
+        // 21-day Calendar grid
+        const daysCard = document.createElement('div');
+        daysCard.className = 'section-card';
+        daysCard.innerHTML = '<h3>Last 21 Days Grid (3 rows x 7 cols)</h3>';
+        const dGrid = document.createElement('div');
+        dGrid.className = 'days-grid';
+
+        draftData.days = Array.isArray(draftData.days) ? draftData.days : [[], [], []];
+        for (let r = 0; r < 3; r++) {
+          draftData.days[r] = Array.isArray(draftData.days[r]) ? draftData.days[r] : [];
+          for (let c = 0; c < 7; c++) {
+            const cell = draftData.days[r][c] || null;
+            const box = document.createElement('div');
+            box.className = 'day-cell' + (cell ? '' : ' empty');
+
+            if (!cell) {
+              const enableBtn = document.createElement('button');
+              enableBtn.type = 'button';
+              enableBtn.className = 'btn btn-sm';
+              enableBtn.textContent = '+ Day';
+              enableBtn.addEventListener('click', () => {
+                draftData.days[r][c] = { c: 0, day: 1, today: false };
+                renderEditorTab();
+              });
+              box.appendChild(enableBtn);
+            } else {
+              const dayInp = document.createElement('input');
+              dayInp.type = 'number';
+              dayInp.value = cell.day ?? 1;
+              dayInp.title = 'Day of month';
+              dayInp.addEventListener('input', () => { cell.day = Number(dayInp.value || 1); });
+
+              const countInp = document.createElement('input');
+              countInp.type = 'number';
+              countInp.value = cell.c ?? 0;
+              countInp.title = 'Contributions';
+              countInp.addEventListener('input', () => { cell.c = Number(countInp.value || 0); });
+
+              const optRow = document.createElement('div');
+              optRow.className = 'row-flex';
+              const todayLbl = document.createElement('label');
+              const todayCb = document.createElement('input');
+              todayCb.type = 'checkbox';
+              todayCb.checked = Boolean(cell.today);
+              todayCb.addEventListener('change', () => { cell.today = todayCb.checked; });
+              todayLbl.append(todayCb, ' Today');
+
+              const clearBtn = document.createElement('button');
+              clearBtn.type = 'button';
+              clearBtn.className = 'btn btn-sm';
+              clearBtn.textContent = '×';
+              clearBtn.title = 'Set blank';
+              clearBtn.addEventListener('click', () => {
+                draftData.days[r][c] = null;
+                renderEditorTab();
+              });
+
+              optRow.append(todayLbl, clearBtn);
+              box.append(dayInp, countInp, optRow);
+            }
+            dGrid.appendChild(box);
+          }
+        }
+        daysCard.appendChild(dGrid);
+        editorBody.appendChild(daysCard);
+
+        // Section Order & Visibility
+        const orderCard = document.createElement('div');
+        orderCard.className = 'section-card';
+        orderCard.innerHTML = '<h3>Section Order &amp; Visibility</h3>';
+        const defaultOrder = ['hero', 'socials', 'about', 'projects', 'stack', 'stats', 'streak', 'wave', 'buttons'];
+        if (!Array.isArray(draftProfile.order) || !draftProfile.order.length) {
+          draftProfile.order = [...defaultOrder];
+        }
+        draftProfile.hidden = Array.isArray(draftProfile.hidden) ? draftProfile.hidden : [];
+
+        draftProfile.order.forEach((sec, idx) => {
+          const row = document.createElement('div');
+          row.className = 'order-row';
+
+          const left = document.createElement('label');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = !draftProfile.hidden.includes(sec);
+          cb.addEventListener('change', () => {
+            if (cb.checked) {
+              draftProfile.hidden = draftProfile.hidden.filter((s) => s !== sec);
+            } else if (!draftProfile.hidden.includes(sec)) {
+              draftProfile.hidden.push(sec);
+            }
+          });
+          left.append(cb, ' ' + sec);
+
+          const right = document.createElement('div');
+          right.className = 'toolbar-group';
+          const up = document.createElement('button');
+          up.type = 'button';
+          up.className = 'btn btn-sm';
+          up.textContent = '↑';
+          up.disabled = idx === 0;
+          up.addEventListener('click', () => {
+            [draftProfile.order[idx - 1], draftProfile.order[idx]] = [draftProfile.order[idx], draftProfile.order[idx - 1]];
+            renderEditorTab();
+          });
+
+          const down = document.createElement('button');
+          down.type = 'button';
+          down.className = 'btn btn-sm';
+          down.textContent = '↓';
+          down.disabled = idx === draftProfile.order.length - 1;
+          down.addEventListener('click', () => {
+            [draftProfile.order[idx + 1], draftProfile.order[idx]] = [draftProfile.order[idx], draftProfile.order[idx + 1]];
+            renderEditorTab();
+          });
+
+          right.append(up, down);
+          row.append(left, right);
+          orderCard.appendChild(row);
+        });
+        editorBody.appendChild(orderCard);
+      }
+
+      function renderRawTab() {
+        const pCard = document.createElement('div');
+        pCard.className = 'section-card';
+        pCard.innerHTML = '<h3>profile.json</h3>';
+        const pArea = document.createElement('textarea');
+        pArea.id = 'raw-profile-json';
+        pArea.className = 'code-area';
+        pArea.value = JSON.stringify(draftProfile, null, 2);
+        pCard.appendChild(pArea);
+
+        const dCard = document.createElement('div');
+        dCard.className = 'section-card';
+        dCard.innerHTML = '<h3>.profile/data.json</h3>';
+        const dArea = document.createElement('textarea');
+        dArea.id = 'raw-data-json';
+        dArea.className = 'code-area';
+        dArea.value = JSON.stringify(draftData, null, 2);
+        dCard.appendChild(dArea);
+
+        const applyBtn = document.createElement('button');
+        applyBtn.type = 'button';
+        applyBtn.className = 'btn btn-tonal btn-sm';
+        applyBtn.textContent = 'Validate & Apply JSON to Draft';
+        applyBtn.addEventListener('click', () => {
+          try {
+            draftProfile = JSON.parse(pArea.value);
+            draftData = JSON.parse(dArea.value);
+            showStatus('JSON validated and applied to editor draft.', 'success');
+          } catch (err) {
+            showStatus('Invalid JSON: ' + err.message, 'error');
+          }
+        });
+
+        const rCard = document.createElement('div');
+        rCard.className = 'section-card';
+        const rh = document.createElement('h3');
+        rh.innerHTML = '<span>Generated README.md Preview</span>';
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-sm';
+        copyBtn.textContent = 'Copy README.md';
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(state.readme || '');
+            showStatus('Copied README.md to clipboard.', 'success');
+          } catch {
+            showStatus('Select and copy the README text below.', 'info');
+          }
+        });
+        rh.appendChild(copyBtn);
+        rCard.appendChild(rh);
+
+        const rArea = document.createElement('textarea');
+        rArea.className = 'code-area';
+        rArea.readOnly = true;
+        rArea.value = state.readme || '';
+        rCard.appendChild(rArea);
+
+        editorBody.append(pCard, dCard, applyBtn, rCard);
+      }
+
+      loadData();
+    })();
+  </script>
+</body>
+</html>

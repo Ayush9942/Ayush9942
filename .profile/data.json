@@ -129,12 +129,13 @@
  },
  "pins": [
   {
-   "name": "Ayuuu-3d-chemistry-",
-   "url": "https://github.com/Ayush9942/Ayuuu-3d-chemistry-",
-   "text": "A website can be used to see 3d visuals of a compound with a lot of  features",
+   "name": "aperture",
+   "fullName": "Clash-Projects/aperture",
+   "url": "https://github.com/Clash-Projects/aperture",
+   "text": "Aperture is an all-in-one entertainment platform to discover and watch movies, TV shows, and anime. Explore rich metadata, stream directly within the app, manage your personal library, and keep track of your watch progress — all in one place.",
    "fork": false,
-   "stars": 3,
-   "language": "TypeScript",
+   "stars": 2,
+   "language": "Kotlin",
    "topics": []
   },
   {
@@ -147,6 +148,15 @@
    "topics": []
   },
   {
+   "name": "Ayuuu-3d-chemistry-",
+   "url": "https://github.com/Ayush9942/Ayuuu-3d-chemistry-",
+   "text": "A website can be used to see 3d visuals of a compound with a lot of  features",
+   "fork": false,
+   "stars": 3,
+   "language": "TypeScript",
+   "topics": []
+  },
+  {
    "name": "Chatsphere",
    "url": "https://github.com/Ayush9942/Chatsphere",
    "text": "A web app for chatting",
@@ -154,18 +164,19 @@
    "stars": 1,
    "language": "JavaScript",
    "topics": []
-  },
-  {
-   "name": "ammy-chat-bot",
-   "url": "https://github.com/Ayush9942/ammy-chat-bot",
-   "text": "Created via Acode",
-   "fork": false,
-   "stars": 1,
-   "language": "Python",
-   "topics": []
   }
  ],
  "all": [
+  {
+   "name": "aperture",
+   "fullName": "Clash-Projects/aperture",
+   "url": "https://github.com/Clash-Projects/aperture",
+   "text": "Aperture is an all-in-one entertainment platform to discover and watch movies, TV shows, and anime. Explore rich metadata, stream directly within the app, manage your personal library, and keep track of your watch progress — all in one place.",
+   "fork": false,
+   "stars": 2,
+   "language": "Kotlin",
+   "topics": []
+  },
   {
    "name": "ImageConv",
    "url": "https://github.com/Ayush9942/ImageConv",
@@ -270,15 +281,6 @@
    "url": "https://github.com/Ayush9942/ClashFLAC",
    "text": "ClashFLAC is a full-stack music platform designed for discovering, streaming, and downloading bit-perfect lossless FLAC audio. It combines a high-performance REST API backend with a responsive retro-themed web application.",
    "fork": true,
-   "stars": 1,
-   "language": "Python",
-   "topics": []
-  },
-  {
-   "name": "ammy-chat-bot",
-   "url": "https://github.com/Ayush9942/ammy-chat-bot",
-   "text": "Created via Acode",
-   "fork": false,
    "stars": 1,
    "language": "Python",
    "topics": []

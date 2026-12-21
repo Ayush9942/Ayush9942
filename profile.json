@@ -90,10 +90,10 @@
   "projects": {
     "source": "manual",
     "repos": [
+      "Clash-Projects/aperture",
       "ImageConv",
       "Ayuuu-3d-chemistry-",
-      "Chatsphere",
-      "ammy-chat-bot"
+      "Chatsphere"
     ],
     "overrides": {},
     "empty": "No description yet.",
