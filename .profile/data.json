@@ -1,7 +1,7 @@
 {
- "key": "17acdadb",
+ "key": "fe9dcd2c",
  "stars": 28,
- "contributions": 366,
+ "contributions": 449,
  "repos": 21,
  "followers": 7,
  "languages": [
@@ -11,7 +11,7 @@
   ],
   [
    "JavaScript",
-   327179
+   378767
   ],
   [
    "TypeScript",
@@ -19,7 +19,7 @@
   ],
   [
    "HTML",
-   232860
+   317436
   ],
   [
    "CSS",
@@ -90,29 +90,29 @@
     "today": false
    },
    {
-    "c": 10,
+    "c": 15,
     "day": 17,
     "today": false
    },
    {
-    "c": 31,
+    "c": 51,
     "day": 18,
     "today": false
    },
    {
-    "c": 12,
+    "c": 24,
     "day": 19,
     "today": false
    }
   ],
   [
    {
-    "c": 11,
+    "c": 17,
     "day": 20,
     "today": false
    },
    {
-    "c": 15,
+    "c": 55,
     "day": 21,
     "today": true
    },
@@ -129,31 +129,12 @@
  },
  "pins": [
   {
-   "name": "aperture",
-   "fullName": "Clash-Projects/aperture",
-   "url": "https://github.com/Clash-Projects/aperture",
-   "text": "Aperture is an all-in-one entertainment platform to discover and watch movies, TV shows, and anime. Explore rich metadata, stream directly within the app, manage your personal library, and keep track of your watch progress — all in one place.",
-   "fork": false,
-   "stars": 2,
-   "language": "Kotlin",
-   "topics": []
-  },
-  {
    "name": "ImageConv",
    "url": "https://github.com/Ayush9942/ImageConv",
    "text": "A lightweight Android apk having 25-tool suite spanning Image Tools, full PDF editing and organization, a multi-page Document Scanner, on-device OCR, and everyday developer/media utilities—all running locally on your device with zero cloud uploads or forced app storage folders.",
    "fork": false,
    "stars": 9,
    "language": "Kotlin",
-   "topics": []
-  },
-  {
-   "name": "Ayuuu-3d-chemistry-",
-   "url": "https://github.com/Ayush9942/Ayuuu-3d-chemistry-",
-   "text": "A website can be used to see 3d visuals of a compound with a lot of  features",
-   "fork": false,
-   "stars": 3,
-   "language": "TypeScript",
    "topics": []
   },
   {
@@ -164,19 +145,18 @@
    "stars": 1,
    "language": "JavaScript",
    "topics": []
-  }
- ],
- "all": [
+  },
   {
    "name": "aperture",
-   "fullName": "Clash-Projects/aperture",
    "url": "https://github.com/Clash-Projects/aperture",
    "text": "Aperture is an all-in-one entertainment platform to discover and watch movies, TV shows, and anime. Explore rich metadata, stream directly within the app, manage your personal library, and keep track of your watch progress — all in one place.",
    "fork": false,
    "stars": 2,
    "language": "Kotlin",
    "topics": []
-  },
+  }
+ ],
+ "all": [
   {
    "name": "ImageConv",
    "url": "https://github.com/Ayush9942/ImageConv",
@@ -219,7 +199,7 @@
    "text": "",
    "fork": false,
    "stars": 2,
-   "language": null,
+   "language": "HTML",
    "topics": []
   },
   {
@@ -281,6 +261,15 @@
    "url": "https://github.com/Ayush9942/ClashFLAC",
    "text": "ClashFLAC is a full-stack music platform designed for discovering, streaming, and downloading bit-perfect lossless FLAC audio. It combines a high-performance REST API backend with a responsive retro-themed web application.",
    "fork": true,
+   "stars": 1,
+   "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "ammy-chat-bot",
+   "url": "https://github.com/Ayush9942/ammy-chat-bot",
+   "text": "Created via Acode",
+   "fork": false,
    "stars": 1,
    "language": "Python",
    "topics": []
