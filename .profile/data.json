@@ -1,25 +1,25 @@
 {
- "key": "f205c38b",
- "stars": 27,
- "contributions": 351,
- "repos": 20,
- "followers": 6,
+ "key": "17acdadb",
+ "stars": 28,
+ "contributions": 366,
+ "repos": 21,
+ "followers": 7,
  "languages": [
   [
    "Kotlin",
    1719692
   ],
   [
+   "JavaScript",
+   327179
+  ],
+  [
    "TypeScript",
    326742
   ],
   [
-   "JavaScript",
-   312916
-  ],
-  [
    "HTML",
-   182047
+   232860
   ],
   [
    "CSS",
@@ -112,7 +112,7 @@
     "today": false
    },
    {
-    "c": 0,
+    "c": 15,
     "day": 21,
     "today": true
    },
@@ -124,8 +124,8 @@
   ]
  ],
  "streak": {
-  "current": 16,
-  "longest": 16
+  "current": 17,
+  "longest": 17
  },
  "pins": [
   {
@@ -209,6 +209,15 @@
    "fork": false,
    "stars": 2,
    "language": null,
+   "topics": []
+  },
+  {
+   "name": "Aperture-addons-",
+   "url": "https://github.com/Ayush9942/Aperture-addons-",
+   "text": "Here you can get every addon aperture app supports",
+   "fork": false,
+   "stars": 1,
+   "language": "HTML",
    "topics": []
   },
   {
