@@ -21,7 +21,7 @@
   "hero": {
     "greeting": "Hi, I'm",
     "name": "Ayush",
-    "subtitle": "I vibecode (mostly) interfaces and small useful tools.",
+    "subtitle": "I vibecode(mostly) small usefull tools .",
     "typing": true,
     "avatarShape": "cookie12",
     "chips": [
@@ -69,6 +69,10 @@
           {
             "icon": "brand:python",
             "label": "Python"
+          },
+          {
+            "icon": "brand:kotlin",
+            "label": "Kotlin"
           }
         ]
       },
@@ -80,6 +84,10 @@
             "label": "Git"
           },
           {
+            "icon": "brand:figma",
+            "label": "Figma"
+          },
+          {
             "icon": "brand:githubactions",
             "label": "GitHub Actions"
           }
@@ -88,12 +96,12 @@
     ]
   },
   "projects": {
-    "source": "manual",
+    "source": "pinned",
     "repos": [
-      "Clash-Projects/aperture",
       "ImageConv",
-      "Ayuuu-3d-chemistry-",
-      "Chatsphere"
+      "Chatsphere",
+      "aperture",
+      "GlassVault"
     ],
     "overrides": {},
     "empty": "No description yet.",
