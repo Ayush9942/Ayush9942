@@ -1,9 +1,9 @@
 {
- "key": "f481af6f",
- "stars": 28,
+ "key": "2f13ef84",
+ "stars": 30,
  "contributions": 461,
  "repos": 21,
- "followers": 7,
+ "followers": 8,
  "languages": [
   [
    "Kotlin",
@@ -155,7 +155,7 @@
    "url": "https://github.com/Clash-Projects/aperture",
    "text": "Aperture is an all-in-one entertainment platform to discover and watch movies, TV shows, and anime. Explore rich metadata, stream directly within the app, manage your personal library, and keep track of your watch progress — all in one place.",
    "fork": false,
-   "stars": 2,
+   "stars": 3,
    "language": "Kotlin",
    "topics": []
   }
@@ -175,7 +175,7 @@
    "url": "https://github.com/Ayush9942/movie-box-Aperture",
    "text": "High-speed TypeScript & Hono entertainment API for movies, TV shows, dramas, anime series, live sports, music, and streaming (Node, Bun, Cloudflare Workers) with user-controlled NSFW filtering.",
    "fork": false,
-   "stars": 4,
+   "stars": 5,
    "language": "TypeScript",
    "topics": []
   },
@@ -186,6 +186,15 @@
    "fork": false,
    "stars": 3,
    "language": "TypeScript",
+   "topics": []
+  },
+  {
+   "name": "Aperture-addons-",
+   "url": "https://github.com/Ayush9942/Aperture-addons-",
+   "text": "Here you can get every addon aperture app supports",
+   "fork": false,
+   "stars": 2,
+   "language": "HTML",
    "topics": []
   },
   {
@@ -203,15 +212,6 @@
    "text": "",
    "fork": false,
    "stars": 2,
-   "language": "HTML",
-   "topics": []
-  },
-  {
-   "name": "Aperture-addons-",
-   "url": "https://github.com/Ayush9942/Aperture-addons-",
-   "text": "Here you can get every addon aperture app supports",
-   "fork": false,
-   "stars": 1,
    "language": "HTML",
    "topics": []
   },
