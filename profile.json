@@ -103,6 +103,9 @@
       "aperture",
       "GlassVault"
     ],
+    "excluded": [
+      "ammy-chat-bot"
+    ],
     "overrides": {},
     "empty": "No description yet.",
     "fork": "Fork"

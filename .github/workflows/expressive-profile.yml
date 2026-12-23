@@ -9,6 +9,7 @@ on:
       - profile.json
       - .profile/icons.json
       - .github/workflows/expressive-profile.yml
+      - scripts/include-extra-stars.mjs
 
 permissions:
   contents: write
@@ -21,3 +22,19 @@ jobs:
       - uses: metawka/expressive-profile@v1
         with:
           token: ${{ secrets.PROFILE_TOKEN || github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Include stars from Clash-Projects/aperture
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+        run: |
+          git pull --rebase --autostash
+          node scripts/include-extra-stars.mjs
+          if [ -n "$(git status --porcelain .profile/data.json assets/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .profile/data.json assets/
+            git commit -m "chore: include Clash-Projects/aperture stars [skip ci]"
+            git push
+          fi

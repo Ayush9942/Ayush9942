@@ -215,8 +215,17 @@ app.post('/api/github/sync', async (req, res) => {
       githubFetchJson(`https://api.github.com/users/${encodeURIComponent(login)}/repos?per_page=100&sort=updated`),
     ]);
 
+    const excludedSet = new Set(
+      (Array.isArray(profile.projects?.excluded) ? profile.projects.excluded : [])
+        .map((s) => String(s || '').trim().toLowerCase())
+        .filter(Boolean)
+    );
+
     const normalizedUserRepos = Array.isArray(ghRepos)
-      ? ghRepos.map(normalizeGitHubRepo).sort((a, b) => b.stars - a.stars)
+      ? ghRepos
+          .map(normalizeGitHubRepo)
+          .filter((r) => !excludedSet.has(String(r.name || '').toLowerCase()) && !excludedSet.has(String(r.fullName || '').toLowerCase()))
+          .sort((a, b) => b.stars - a.stars)
       : [];
 
     const repoByLowerFullName = new Map();
@@ -252,6 +261,33 @@ app.post('/api/github/sync', async (req, res) => {
       }
     }
 
+    // Ensure extraStarRepos (including Clash-Projects/aperture) are always fetched and counted
+    const extraStarSpecs = [
+      'Clash-Projects/aperture',
+      ...(Array.isArray(profile.stats?.extraStarRepos) ? profile.stats.extraStarRepos : []),
+      ...(Array.isArray(profile.projects?.extraStarRepos) ? profile.projects.extraStarRepos : []),
+    ];
+    const extraReposList = [];
+    for (const rawSpec of extraStarSpecs) {
+      const spec = parseRepoSpec(rawSpec, login);
+      if (!spec) continue;
+      const key = `${spec.owner}/${spec.repo}`.toLowerCase();
+      if (repoByLowerFullName.has(key)) {
+        extraReposList.push(repoByLowerFullName.get(key));
+        continue;
+      }
+      try {
+        const fetched = await githubFetchJson(
+          `https://api.github.com/repos/${encodeURIComponent(spec.owner)}/${encodeURIComponent(spec.repo)}`
+        );
+        const normalized = normalizeGitHubRepo(fetched);
+        repoByLowerFullName.set(key, normalized);
+        extraReposList.push(normalized);
+      } catch (e) {
+        warnings.push(`Could not refresh extra star repo ${spec.owner}/${spec.repo}: ${e.message}`);
+      }
+    }
+
     // Merge external pins into `all` while keeping pins first if they aren't user-owned
     const allList = [];
     const seenUrls = new Set();
@@ -270,8 +306,17 @@ app.post('/api/github/sync', async (req, res) => {
       }
     }
 
-    // Compute stars across user's repositories plus featured external repos (deduplicated in allList)
-    const totalStars = allList.reduce((sum, r) => sum + Number(r.stars || 0), 0);
+    // Compute stars across non-fork user repos + extraStarRepos (e.g. Clash-Projects/aperture), deduplicated
+    const starSeenUrls = new Set();
+    let totalStars = 0;
+    for (const r of [...allList, ...extraReposList]) {
+      if (r.fork) continue;
+      const u = (r.url || r.fullName || r.name || '').toLowerCase();
+      if (u && !starSeenUrls.has(u)) {
+        starSeenUrls.add(u);
+        totalStars += Number(r.stars || 0);
+      }
+    }
 
     // Try refreshing top language breakdown from non-fork repos (best effort)
     let nextLanguages = data.languages;
