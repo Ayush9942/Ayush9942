@@ -1,6 +1,6 @@
 {
- "key": "e123eff6",
- "stars": 47,
+ "key": "3b6a0c37",
+ "stars": 30,
  "contributions": 498,
  "repos": 21,
  "followers": 9,
@@ -124,9 +124,13 @@
    {
     "c": 5,
     "day": 23,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 24,
     "today": true
    },
-   null,
    null,
    null
   ]
