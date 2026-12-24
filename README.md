@@ -8,7 +8,7 @@
 
 <a href="https://github.com/Ayush9942/ImageConv"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-imageconv-dark.svg"><img src="assets/project-imageconv-light.svg" width="49%" alt="ImageConv"></picture></a>&nbsp;<a href="https://github.com/Ayush9942/Chatsphere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-chatsphere-dark.svg"><img src="assets/project-chatsphere-light.svg" width="49%" alt="Chatsphere"></picture></a>
 
-<a href="https://github.com/Clash-Projects/aperture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-aperture-dark.svg"><img src="assets/project-aperture-light.svg" width="49%" alt="aperture"></picture></a>
+<a href="https://github.com/Clash-Projects/aperture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-aperture-dark.svg"><img src="assets/project-aperture-light.svg" width="49%" alt="aperture"></picture></a>&nbsp;<a href="https://github.com/Ayush9942/GlassVault"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-glassvault-dark.svg"><img src="assets/project-glassvault-light.svg" width="49%" alt="GlassVault"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tech stack"></picture>
 
