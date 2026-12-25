@@ -1,7 +1,7 @@
 {
- "key": "25d48ecb",
- "stars": 49,
- "contributions": 523,
+ "key": "f34ca416",
+ "stars": 30,
+ "contributions": 539,
  "repos": 21,
  "followers": 11,
  "languages": [
@@ -11,7 +11,7 @@
   ],
   [
    "JavaScript",
-   548130
+   620195
   ],
   [
    "TypeScript",
@@ -19,7 +19,7 @@
   ],
   [
    "HTML",
-   295303
+   293002
   ],
   [
    "CSS",
@@ -132,7 +132,7 @@
     "today": false
    },
    {
-    "c": 17,
+    "c": 33,
     "day": 25,
     "today": true
    },
@@ -144,6 +144,15 @@
   "longest": 21
  },
  "pins": [
+  {
+   "name": "aperture",
+   "url": "https://github.com/Clash-Projects/aperture",
+   "text": "Aperture is an all-in-one entertainment platform to discover and watch movies, TV shows, and anime. Explore rich metadata, stream directly within the app, manage your personal library, and keep track of your watch progress — all in one place.",
+   "fork": false,
+   "stars": 19,
+   "language": "Kotlin",
+   "topics": []
+  },
   {
    "name": "ImageConv",
    "url": "https://github.com/Ayush9942/ImageConv",
@@ -160,15 +169,6 @@
    "fork": false,
    "stars": 1,
    "language": "JavaScript",
-   "topics": []
-  },
-  {
-   "name": "aperture",
-   "url": "https://github.com/Clash-Projects/aperture",
-   "text": "Aperture is an all-in-one entertainment platform to discover and watch movies, TV shows, and anime. Explore rich metadata, stream directly within the app, manage your personal library, and keep track of your watch progress — all in one place.",
-   "fork": false,
-   "stars": 19,
-   "language": "Kotlin",
    "topics": []
   },
   {
