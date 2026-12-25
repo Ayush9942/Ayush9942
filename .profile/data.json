@@ -1,7 +1,7 @@
 {
- "key": "3bee1828",
- "stars": 48,
- "contributions": 506,
+ "key": "1de2fceb",
+ "stars": 30,
+ "contributions": 514,
  "repos": 21,
  "followers": 11,
  "languages": [
@@ -11,7 +11,7 @@
   ],
   [
    "JavaScript",
-   498487
+   535140
   ],
   [
    "TypeScript",
@@ -19,7 +19,7 @@
   ],
   [
    "HTML",
-   293690
+   293721
   ],
   [
    "CSS",
@@ -129,15 +129,19 @@
    {
     "c": 8,
     "day": 24,
+    "today": false
+   },
+   {
+    "c": 8,
+    "day": 25,
     "today": true
    },
-   null,
    null
   ]
  ],
  "streak": {
-  "current": 20,
-  "longest": 20
+  "current": 21,
+  "longest": 21
  },
  "pins": [
   {
