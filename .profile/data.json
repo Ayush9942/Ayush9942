@@ -1,7 +1,7 @@
 {
- "key": "e82512fa",
- "stars": 51,
- "contributions": 729,
+ "key": "93b93b1f",
+ "stars": 31,
+ "contributions": 789,
  "repos": 23,
  "followers": 11,
  "languages": [
@@ -11,7 +11,7 @@
   ],
   [
    "JavaScript",
-   681600
+   683832
   ],
   [
    "TypeScript",
@@ -107,7 +107,7 @@
   ],
   [
    {
-    "c": 92,
+    "c": 152,
     "day": 27,
     "today": true
    },
