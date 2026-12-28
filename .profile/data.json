@@ -1,8 +1,8 @@
 {
- "key": "3b8c439e",
- "stars": 51,
- "contributions": 813,
- "repos": 23,
+ "key": "837839fa",
+ "stars": 31,
+ "contributions": 830,
+ "repos": 24,
  "followers": 11,
  "languages": [
   [
@@ -27,7 +27,7 @@
   ],
   [
    "Python",
-   33377
+   50096
   ]
  ],
  "days": [
@@ -112,7 +112,7 @@
     "today": false
    },
    {
-    "c": 16,
+    "c": 33,
     "day": 28,
     "today": true
    },
@@ -133,7 +133,7 @@
    "url": "https://github.com/Clash-Projects/aperture",
    "text": "Aperture is an all-in-one entertainment platform to discover and watch movies, TV shows, and anime. Explore rich metadata, stream directly within the app, manage your personal library, and keep track of your watch progress — all in one place.",
    "fork": false,
-   "stars": 20,
+   "stars": 21,
    "language": "Kotlin",
    "topics": []
   },
@@ -298,6 +298,15 @@
    "text": "Chatting bot in telegram",
    "fork": false,
    "stars": 1,
+   "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "Apertureinfobot",
+   "url": "https://github.com/Ayush9942/Apertureinfobot",
+   "text": "",
+   "fork": false,
+   "stars": 0,
    "language": "Python",
    "topics": []
   },
