@@ -1,7 +1,7 @@
 {
- "key": "837839fa",
- "stars": 52,
- "contributions": 830,
+ "key": "3fcf68a0",
+ "stars": 31,
+ "contributions": 851,
  "repos": 24,
  "followers": 11,
  "languages": [
@@ -27,7 +27,7 @@
   ],
   [
    "Python",
-   50096
+   62752
   ]
  ],
  "days": [
@@ -114,9 +114,13 @@
    {
     "c": 33,
     "day": 28,
+    "today": false
+   },
+   {
+    "c": 21,
+    "day": 29,
     "today": true
    },
-   null,
    null,
    null,
    null,
@@ -124,8 +128,8 @@
   ]
  ],
  "streak": {
-  "current": 24,
-  "longest": 24
+  "current": 25,
+  "longest": 25
  },
  "pins": [
   {
