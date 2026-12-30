@@ -1,9 +1,9 @@
 {
- "key": "715160b4",
- "stars": 55,
- "contributions": 931,
+ "key": "f4c4a7d",
+ "stars": 33,
+ "contributions": 977,
  "repos": 24,
- "followers": 11,
+ "followers": 12,
  "languages": [
   [
    "Kotlin",
@@ -19,7 +19,7 @@
   ],
   [
    "HTML",
-   303779
+   308141
   ],
   [
    "CSS",
@@ -122,7 +122,7 @@
     "today": false
    },
    {
-    "c": 23,
+    "c": 69,
     "day": 30,
     "today": true
    },
@@ -141,7 +141,7 @@
    "url": "https://github.com/Clash-Projects/aperture",
    "text": "Aperture is an all-in-one entertainment platform to discover and watch movies, TV shows, and anime. Explore rich metadata, stream directly within the app, manage your personal library, and keep track of your watch progress — all in one place.",
    "fork": false,
-   "stars": 24,
+   "stars": 26,
    "language": "Kotlin",
    "topics": []
   },
@@ -193,6 +193,24 @@
    "topics": []
   },
   {
+   "name": "Aperture-addons-",
+   "url": "https://github.com/Ayush9942/Aperture-addons-",
+   "text": "Here you can get every addon aperture app supports",
+   "fork": false,
+   "stars": 3,
+   "language": "JavaScript",
+   "topics": []
+  },
+  {
+   "name": "Ayush9942",
+   "url": "https://github.com/Ayush9942/Ayush9942",
+   "text": "",
+   "fork": false,
+   "stars": 3,
+   "language": "HTML",
+   "topics": []
+  },
+  {
    "name": "Ayuuu-3d-chemistry-",
    "url": "https://github.com/Ayush9942/Ayuuu-3d-chemistry-",
    "text": "A website can be used to see 3d visuals of a compound with a lot of  features",
@@ -202,30 +220,12 @@
    "topics": []
   },
   {
-   "name": "Aperture-addons-",
-   "url": "https://github.com/Ayush9942/Aperture-addons-",
-   "text": "Here you can get every addon aperture app supports",
-   "fork": false,
-   "stars": 2,
-   "language": "JavaScript",
-   "topics": []
-  },
-  {
    "name": "weather-app",
    "url": "https://github.com/Ayush9942/weather-app",
    "text": "A website showing weather data",
    "fork": false,
    "stars": 2,
    "language": "TypeScript",
-   "topics": []
-  },
-  {
-   "name": "Ayush9942",
-   "url": "https://github.com/Ayush9942/Ayush9942",
-   "text": "",
-   "fork": false,
-   "stars": 2,
-   "language": "HTML",
    "topics": []
   },
   {
