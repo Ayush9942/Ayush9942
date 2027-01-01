@@ -1,7 +1,7 @@
 {
- "key": "f30df47b",
- "stars": 72,
- "contributions": 995,
+ "key": "76431da6",
+ "stars": 35,
+ "contributions": 996,
  "repos": 24,
  "followers": 14,
  "languages": [
@@ -132,7 +132,7 @@
     "today": false
    },
    {
-    "c": 5,
+    "c": 6,
     "day": 1,
     "today": true
    },
@@ -149,7 +149,7 @@
    "url": "https://github.com/Clash-Projects/aperture",
    "text": "Aperture is a media hub for Android mobiles/tablets and Tvs with material 3 expressive design and glass ui .",
    "fork": false,
-   "stars": 38,
+   "stars": 41,
    "language": "Kotlin",
    "topics": []
   },
@@ -205,7 +205,7 @@
    "url": "https://github.com/Ayush9942/Aperture-addons-",
    "text": "Here you can get every addon aperture app supports",
    "fork": false,
-   "stars": 3,
+   "stars": 4,
    "language": "JavaScript",
    "topics": []
   },
