@@ -1,7 +1,7 @@
 {
- "key": "e065f3be",
- "stars": 69,
- "contributions": 991,
+ "key": "f30df47b",
+ "stars": 34,
+ "contributions": 995,
  "repos": 24,
  "followers": 14,
  "languages": [
@@ -132,7 +132,7 @@
     "today": false
    },
    {
-    "c": 1,
+    "c": 5,
     "day": 1,
     "today": true
    },
@@ -147,9 +147,9 @@
   {
    "name": "aperture",
    "url": "https://github.com/Clash-Projects/aperture",
-   "text": "Aperture is an all-in-one entertainment platform to discover and watch movies, TV shows, and anime. Explore rich metadata, stream directly within the app, manage your personal library, and keep track of your watch progress — all in one place.",
+   "text": "Aperture is a media hub for Android mobiles/tablets and Tvs with material 3 expressive design and glass ui .",
    "fork": false,
-   "stars": 35,
+   "stars": 38,
    "language": "Kotlin",
    "topics": []
   },
