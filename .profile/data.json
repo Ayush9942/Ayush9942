@@ -1,6 +1,6 @@
 {
- "key": "b49fa9c8",
- "stars": 76,
+ "key": "7198f8a7",
+ "stars": 35,
  "contributions": 997,
  "repos": 24,
  "followers": 14,
@@ -153,7 +153,7 @@
    "url": "https://github.com/Clash-Projects/aperture",
    "text": "Aperture is a media hub for Android mobiles/tablets and Tvs with material 3 expressive design and glass ui .",
    "fork": false,
-   "stars": 41,
+   "stars": 42,
    "language": "Kotlin",
    "topics": []
   },
